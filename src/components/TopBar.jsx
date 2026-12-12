@@ -1,0 +1,40 @@
+import Link from "next/link";
+
+export default function TopBar() {
+  return (
+    <div className="bg-black text-white">
+      <div className="relative mx-auto flex h-12 max-w-[1170px] items-center justify-center px-4 text-sm">
+        <p className="text-center">
+          Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!{" "}
+          <Link href="/shop" className="ml-2 font-semibold underline underline-offset-4">
+            ShopNow
+          </Link>
+        </p>
+
+        {/* Language selector */}
+        <div className="absolute right-4 hidden items-center md:flex">
+          <label htmlFor="language" className="sr-only">
+            Language
+          </label>
+          <select
+            id="language"
+            defaultValue="en"
+            className="cursor-pointer appearance-none bg-transparent pr-6 text-sm text-white focus:outline-none"
+          >
+            <option value="en" className="text-black">English</option>
+            <option value="bn" className="text-black">বাংলা</option>
+            <option value="fr" className="text-black">Français</option>
+          </select>
+          <svg
+            className="pointer-events-none absolute right-0"
+            width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  );
+}
