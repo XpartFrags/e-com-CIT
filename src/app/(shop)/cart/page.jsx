@@ -4,10 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/lib/cart-temp";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const money = (amount) => `$${amount.toFixed(2).replace(/\.00$/, "")}`;
 
 export default function CartPage() {
+  const { t } = useLanguage();
   const { items, setQuantity, remove } = useCart();
   const [coupon, setCoupon] = useState("");
   const [couponMessage, setCouponMessage] = useState("");
@@ -25,15 +28,16 @@ export default function CartPage() {
   return (
     <main className="w-full flex-1 bg-white text-black">
       <section className="mx-auto max-w-[1170px] px-4 pb-20 pt-20">
+        <Breadcrumbs className="mb-12" />
         <h1 className="sr-only">Shopping cart</h1>
         {items.length > 0 ? (
           <div className="space-y-10">
             <div className="space-y-8">
               <div className="grid grid-cols-[minmax(0,2fr)_0.8fr_1fr_0.8fr] items-center rounded bg-white px-6 py-6 shadow-[0_1px_13px_rgba(0,0,0,0.08)] max-sm:hidden">
-                <span>Product</span>
-                <span>Price</span>
-                <span>Quantity</span>
-                <span className="text-right">Subtotal</span>
+                <span>{t("Product")}</span>
+                <span>{t("Price")}</span>
+                <span>{t("Quantity")}</span>
+                <span className="text-right">{t("Subtotal")}</span>
               </div>
 
               {items.map((item) => (
@@ -47,7 +51,7 @@ export default function CartPage() {
                         <button
                           type="button"
                           onClick={() => remove(item.id)}
-                          aria-label={`Remove ${item.name} from cart`}
+                          aria-label={t("Remove {name} from cart", { name: t(item.name) })}
                           className="absolute -left-2 -top-2 z-10 flex h-4 w-4 items-center justify-center rounded-full bg-[#DB4444] text-xs leading-none text-white"
                         >
                           ×
@@ -61,22 +65,22 @@ export default function CartPage() {
                         />
                       </div>
                     )}
-                    <span className="font-medium">{item.name}</span>
+                    <span className="font-medium">{t(item.name)}</span>
                   </div>
 
                   <div className="flex justify-between sm:block">
-                    <span className="sm:hidden">Price</span>
+                    <span className="sm:hidden">{t("Price")}</span>
                     <span>{money(item.price)}</span>
                   </div>
 
                   <div className="flex justify-between sm:block">
                     <label htmlFor={`quantity-${item.id}`} className="sm:hidden">
-                      Quantity
+                      {t("Quantity")}
                     </label>
                     <input
                       id={`quantity-${item.id}`}
                       type="number"
-                      aria-label={`Quantity of ${item.name}`}
+                      aria-label={t("Quantity of {name}", { name: t(item.name) })}
                       min="1"
                       step="1"
                       value={item.qty}
@@ -91,7 +95,7 @@ export default function CartPage() {
                   </div>
 
                   <div className="flex justify-between sm:block sm:text-right">
-                    <span className="sm:hidden">Subtotal</span>
+                    <span className="sm:hidden">{t("Subtotal")}</span>
                     <span>{money(item.price * item.qty)}</span>
                   </div>
                 </div>
@@ -101,24 +105,24 @@ export default function CartPage() {
             <div className="flex flex-col justify-between gap-6 sm:flex-row">
               <form onSubmit={applyCoupon} className="flex flex-wrap items-start gap-4">
                 <label htmlFor="coupon" className="sr-only">
-                  Coupon code
+                  {t("Coupon code")}
                 </label>
                 <input
                   id="coupon"
                   value={coupon}
                   onChange={(event) => setCoupon(event.target.value)}
-                  placeholder="Coupon Code"
+                  placeholder={t("Coupon Code")}
                   className="h-14 w-full max-w-[300px] rounded border border-black px-6 outline-none focus:border-[#DB4444]"
                 />
                 <button
                   type="submit"
                   className="h-14 rounded bg-[#DB4444] px-8 font-medium text-white transition-colors hover:bg-[#c33a3a]"
                 >
-                  Apply Coupon
+                  {t("Apply Coupon")}
                 </button>
                 {couponMessage && (
                   <p role="status" className="w-full text-sm text-black/60">
-                    {couponMessage}
+                    {t(couponMessage)}
                   </p>
                 )}
               </form>
@@ -127,39 +131,39 @@ export default function CartPage() {
                 aria-label="Cart total"
                 className="w-full rounded border border-black px-6 py-8 sm:max-w-[470px]"
               >
-                <h2 className="text-xl font-medium">Cart Total</h2>
+                <h2 className="text-xl font-medium">{t("Cart Total")}</h2>
                 <div className="mt-6 flex justify-between border-b border-black/30 pb-4">
-                  <span>Subtotal:</span>
+                  <span>{t("Subtotal:")}</span>
                   <span>{money(subtotal)}</span>
                 </div>
                 <div className="flex justify-between border-b border-black/30 py-4">
-                  <span>Shipping:</span>
-                  <span>Free</span>
+                  <span>{t("Shipping:")}</span>
+                  <span>{t("Free")}</span>
                 </div>
                 <div className="flex justify-between pt-4 font-medium">
-                  <span>Total:</span>
+                  <span>{t("Total:")}</span>
                   <span>{money(subtotal)}</span>
                 </div>
                 <Link
                   href="/checkout"
                   className="mx-auto mt-6 flex h-14 items-center justify-center rounded bg-[#DB4444] px-8 font-medium text-white transition-colors hover:bg-[#c33a3a]"
                 >
-                  Proceed to checkout
+                  {t("Proceed to checkout")}
                 </Link>
               </section>
             </div>
           </div>
         ) : (
           <div className="py-16 text-center">
-            <h2 className="text-2xl font-medium">Your cart is empty</h2>
+            <h2 className="text-2xl font-medium">{t("Your cart is empty")}</h2>
             <p className="mt-3 text-black/60">
-              Add products to your cart and they will appear here.
+              {t("Add products to your cart and they will appear here.")}
             </p>
             <Link
               href="/products"
               className="mt-8 inline-flex h-14 items-center justify-center rounded bg-[#DB4444] px-8 font-medium text-white transition-colors hover:bg-[#c33a3a]"
             >
-              Return to shop
+              {t("Return to shop")}
             </Link>
           </div>
         )}

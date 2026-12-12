@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useWishlist } from "@/lib/wishlist-temp";
 import { useCart } from "@/lib/cart-temp";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -13,6 +14,7 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
+  const { t } = useLanguage();
   const pathname = usePathname();
   const { count } = useWishlist();
   const { count: cartCount } = useCart();
@@ -38,7 +40,7 @@ export default function Navbar() {
                     active ? "underline" : ""
                   }`}
                 >
-                  {label}
+                  {t(label)}
                 </Link>
               </li>
             );
@@ -54,10 +56,11 @@ export default function Navbar() {
           >
             <input
               type="search"
-              placeholder="What are you looking for?"
+              placeholder={t("What are you looking for?")}
+              aria-label={t("Search products")}
               className="w-full bg-transparent text-xs text-black placeholder:text-black/50 focus:outline-none"
             />
-            <button type="submit" aria-label="Search" className="text-black">
+            <button type="submit" aria-label={t("Search")} className="text-black">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" />
@@ -65,7 +68,7 @@ export default function Navbar() {
             </button>
           </form>
 
-          <Link href="/wishlist" aria-label={`Wishlist, ${count} items`} className="relative text-black">
+          <Link href="/wishlist" aria-label={t("Wishlist, {count} items", { count })} className="relative text-black">
             <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M11 7C7.7 7 5 9.6 5 12.9c0 6.4 7.2 10.7 11 14.1 3.8-3.4 11-7.7 11-14.1C27 9.6 24.3 7 21 7c-2 0-3.9 1-5 2.7C14.9 8 13 7 11 7Z" />
             </svg>
@@ -76,7 +79,7 @@ export default function Navbar() {
             )}
           </Link>
 
-          <Link href="/cart" aria-label={`Cart, ${cartCount} items`} className="relative text-black">
+          <Link href="/cart" aria-label={t("Cart, {count} items", { count: cartCount })} className="relative text-black">
             <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="12" cy="27" r="1.6" />
               <circle cx="24" cy="27" r="1.6" />

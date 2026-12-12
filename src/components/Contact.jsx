@@ -1,61 +1,15 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Poppins } from "next/font/google";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
 });
-
-/* ---------- Breadcrumb: Home / Contact (built from the URL, slashes removed) ---------- */
-function Breadcrumb() {
-  const pathname = usePathname() || "/";
-
-  // "/contact" -> ["contact"]  (the "/" characters are stripped out)
-  const segments = pathname.split("/").filter(Boolean);
-
-  const crumbs = [
-    { label: "Home", href: "/" },
-    ...segments.map((seg, i) => ({
-      label: decodeURIComponent(seg)
-        .replace(/-/g, " ")
-        .replace(/^\w/, (c) => c.toUpperCase()),
-      href: "/" + segments.slice(0, i + 1).join("/"),
-    })),
-  ];
-
-  return (
-    <nav aria-label="Breadcrumb" className="text-sm leading-[21px]">
-      <ol className="flex items-center">
-        {crumbs.map((crumb, i) => {
-          const isLast = i === crumbs.length - 1;
-          return (
-            <li key={crumb.href} className="flex items-center">
-              {isLast ? (
-                <span aria-current="page" className="text-black">
-                  {crumb.label}
-                </span>
-              ) : (
-                <>
-                  <Link href={crumb.href} className="text-black/50 hover:text-black">
-                    {crumb.label}
-                  </Link>
-                  <span className="mx-3 text-black/50" aria-hidden="true">
-                    /
-                  </span>
-                </>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-    </nav>
-  );
-}
 
 /* ---------- Icons ---------- */
 function PhoneIcon() {
@@ -99,6 +53,7 @@ function Field({ name, type = "text", placeholder }) {
 }
 
 export default function Contact() {
+  const { t } = useLanguage();
   const [sent, setSent] = useState(false);
 
   const handleSubmit = (e) => {
@@ -113,7 +68,7 @@ export default function Contact() {
     <main className={`${poppins.className} mx-auto w-full max-w-[1170px] px-3 text-black xl:px-0`}>
       <div className="min-h-[558px]">
         <div className="pt-0">
-          <Breadcrumb />
+          <Breadcrumbs />
         </div>
 
         <div className="mt-[76px] flex flex-col gap-[30px] lg:flex-row">
@@ -123,10 +78,10 @@ export default function Contact() {
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DB4444]">
                 <PhoneIcon />
               </span>
-              <h2 className="text-base font-medium">Call To Us</h2>
+              <h2 className="text-base font-medium">{t("Call To Us")}</h2>
             </div>
-            <p className="mt-6 text-sm leading-[21px]">We are available 24/7, 7 days a week.</p>
-            <p className="mt-4 text-sm leading-[21px]">Phone: +8801611112222</p>
+            <p className="mt-6 text-sm leading-[21px]">{t("We are available 24/7, 7 days a week.")}</p>
+            <p className="mt-4 text-sm leading-[21px]">{t("Phone: +8801611112222")}</p>
 
             <hr className="my-8 border-t border-black/60" />
 
@@ -134,13 +89,13 @@ export default function Contact() {
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DB4444]">
                 <MailIcon />
               </span>
-              <h2 className="text-base font-medium">Write To US</h2>
+              <h2 className="text-base font-medium">{t("Write To US")}</h2>
             </div>
             <p className="mt-6 text-sm leading-[21px]">
-              Fill out our form and we will contact you within 24 hours.
+              {t("Fill out our form and we will contact you within 24 hours.")}
             </p>
-            <p className="mt-4 text-sm leading-[21px]">Emails: customer@exclusive.com</p>
-            <p className="mt-4 text-sm leading-[21px]">Emails: support@exclusive.com</p>
+            <p className="mt-4 text-sm leading-[21px]">{t("Emails: customer@exclusive.com")}</p>
+            <p className="mt-4 text-sm leading-[21px]">{t("Emails: support@exclusive.com")}</p>
           </aside>
 
           {/* Right card */}
@@ -149,15 +104,15 @@ export default function Contact() {
             className="w-full rounded bg-white px-[31px] py-10 shadow-[0px_1px_13px_rgba(0,0,0,0.08)] lg:h-[458px] lg:w-[800px]"
           >
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              <Field name="name" placeholder="Your Name" />
-              <Field name="email" type="email" placeholder="Your Email" />
-              <Field name="phone" type="tel" placeholder="Your Phone" />
+              <Field name="name" placeholder={t("Your Name")} />
+              <Field name="email" type="email" placeholder={t("Your Email")} />
+              <Field name="phone" type="tel" placeholder={t("Your Phone")} />
             </div>
 
             <textarea
               name="message"
-              placeholder="Your Massage"
-              aria-label="Your Massage"
+              placeholder={t("Your Massage")}
+              aria-label={t("Your Massage")}
               required
               className="mt-8 h-[207px] w-full resize-none rounded bg-[#F5F5F5] p-4 text-base text-black outline-none placeholder:text-black/50 focus:ring-2 focus:ring-[#DB4444]/40"
             />
@@ -165,14 +120,14 @@ export default function Contact() {
             <div className="mt-8 flex items-center justify-end gap-4">
               {sent && (
                 <span role="status" className="text-sm text-black/60">
-                  Message sent. We will contact you within 24 hours.
+                  {t("Message sent. We will contact you within 24 hours.")}
                 </span>
               )}
               <button
                 type="submit"
                 className="h-14 w-[215px] rounded bg-[#DB4444] text-base font-medium text-white transition-colors hover:bg-[#c23a3a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DB4444] focus-visible:ring-offset-2"
               >
-                Send Massage
+                {t("Send Massage")}
               </button>
             </div>
           </form>

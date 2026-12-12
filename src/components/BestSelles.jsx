@@ -3,25 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Inter } from "next/font/google";
-import BestSell1 from "@/assets/BestSell-1.png";
-import BestSell2 from "@/assets/BestSell-2.png";
-import BestSell3 from "@/assets/BestSell-3.png";
-import BestSell4 from "@/assets/BestSell-4.png";
 import star from "@/assets/star.png";
 import { useWishlist } from "@/lib/wishlist-temp";
 import { useCart } from "@/lib/cart-temp";
+import { BEST_SELLER_PRODUCTS as PRODUCTS } from "@/data/product-catalog";
+import { useLanguage } from "@/components/LanguageProvider";
 
 // Inter font for the title (loaded here, so no layout change is needed)
 const inter = Inter({ subsets: ["latin"], weight: ["600", "700"] });
 
 // width / height = size of the picture inside the card (change these to make a picture bigger or smaller)
-const PRODUCTS = [
-  { id: 5, name: "The north coat", image: BestSell1, width: 140, height: 146, price: 260, oldPrice: 360, rating: 5, reviews: 65 },
-  { id: 6, name: "Gucci duffle bag", image: BestSell2, width: 180, height: 130, price: 960, oldPrice: 1160, rating: 4.5, reviews: 65 },
-  { id: 7, name: "RGB liquid CPU Cooler", image: BestSell3, width: 200, height: 100, price: 160, oldPrice: 170, rating: 4.5, reviews: 65 },
-  { id: 8, name: "Small BookSelf", image: BestSell4, width: 135, height: 180, price: 360, rating: 5, reviews: 65 },
-];
-
 // One star made from star.png. fill: 0 to 1 (0.5 = half star).
 function Star({ fill }) {
   return (
@@ -41,8 +32,9 @@ function Star({ fill }) {
 }
 
 function Stars({ rating }) {
+  const { t } = useLanguage();
   return (
-    <div className="flex gap-[3px]" role="img" aria-label={`${rating} out of 5 stars`}>
+    <div className="flex gap-[3px]" role="img" aria-label={t("{rating} out of 5 stars", { rating })}>
       {[0, 1, 2, 3, 4].map((i) => (
         <Star key={i} fill={Math.max(0, Math.min(1, rating - i))} />
       ))}
@@ -52,9 +44,11 @@ function Stars({ rating }) {
 
 function ProductCard({ product }) {
   const { name, image, width, height, price, oldPrice, rating, reviews } = product;
+  const { t } = useLanguage();
   const { has, toggle } = useWishlist();
   const { add } = useCart();
   const liked = has(product.id);
+  const translatedName = t(name);
 
   return (
     <article className="w-full">
@@ -64,7 +58,11 @@ function ProductCard({ product }) {
             type="button"
             onClick={() => toggle(product.id)}
             aria-pressed={liked}
-            aria-label={liked ? `Remove ${name} from wishlist` : `Add ${name} to wishlist`}
+            aria-label={
+              liked
+                ? t("Remove {name} from wishlist", { name: translatedName })
+                : t("Add {name} to wishlist", { name: translatedName })
+            }
             className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white hover:bg-gray-100"
           >
             <svg width="18" height="16" viewBox="0 0 18 16" fill={liked ? "black" : "none"} stroke="black" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -76,7 +74,7 @@ function ProductCard({ product }) {
               />
             </svg>
           </button>
-          <button type="button" aria-label={`Quick view ${name}`} className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white hover:bg-gray-100">
+          <button type="button" aria-label={t("Quick view {name}", { name: translatedName })} className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white hover:bg-gray-100">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
               <circle cx="12" cy="12" r="3" />
@@ -84,18 +82,28 @@ function ProductCard({ product }) {
           </button>
         </div>
 
-        <Image src={image} alt={name} width={width} height={height} style={{ width, height }} className="max-w-none object-contain" />
+        <Link
+          href={`/products/${product.id}`}
+          aria-label={t("View {name} details", { name: translatedName })}
+          className="flex items-center justify-center"
+        >
+          <Image src={image} alt={translatedName} width={width} height={height} style={{ width, height }} className="max-w-none object-contain" />
+        </Link>
 
         <button
           type="button"
           onClick={() => add(product)}
           className="absolute inset-x-0 bottom-0 h-10 translate-y-0 bg-black text-base font-medium text-white transition-transform duration-200 sm:translate-y-full sm:group-hover:translate-y-0 focus-visible:translate-y-0"
         >
-          Add To Cart
+          {t("Add To Cart")}
         </button>
       </div>
 
-      <h3 className="mt-4 text-base font-medium text-black">{name}</h3>
+      <h3 className="mt-4 text-base font-medium text-black">
+        <Link href={`/products/${product.id}`} className="hover:underline">
+          {translatedName}
+        </Link>
+      </h3>
       <p className="mt-2 flex gap-3 text-base font-medium">
         <span className="text-[#DB4444]">${price}</span>
         {oldPrice ? <span className="text-black/50 line-through">${oldPrice}</span> : null}
@@ -109,24 +117,25 @@ function ProductCard({ product }) {
 }
 
 export default function BestSelles() {
+  const { t } = useLanguage();
   return (
     <section className="bg-white text-black">
       <div className="mx-auto max-w-[1170px] px-4">
         <div className="border-t border-black/30 pb-16" style={{ paddingTop: 70 }}>
           <div className="flex items-center gap-4">
             <span className="h-10 w-5 rounded bg-[#DB4444]" />
-            <span className="text-base font-semibold text-[#DB4444]">This Month</span>
+            <span className="text-base font-semibold text-[#DB4444]">{t("This Month")}</span>
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-6">
             <h2 className={`${inter.className} text-4xl font-semibold tracking-wider text-black`}>
-              Best Selling Products
+              {t("Best Selling Products")}
             </h2>
             <Link
               href="/products"
               className="flex h-14 w-[159px] items-center justify-center rounded bg-[#DB4444] text-base font-medium text-white transition-colors hover:bg-[#c33a3a]"
             >
-              View All
+              {t("View All")}
             </Link>
           </div>
 

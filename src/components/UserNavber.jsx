@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Inter } from "next/font/google";
 import { useCart } from "@/lib/cart-temp";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const inter = Inter({ subsets: ["latin"], weight: ["700"] });
 
@@ -74,6 +75,7 @@ function Icon({ children, size = 24 }) {
 }
 
 function AccountMenu() {
+  const { t } = useLanguage();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
@@ -113,7 +115,7 @@ function AccountMenu() {
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label="Account menu"
+        aria-label={t("Account menu")}
         className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${
           open ? "bg-[#DB4444] text-white" : "text-black hover:bg-black/5"
         }`}
@@ -132,7 +134,7 @@ function AccountMenu() {
           {MENU.map(({ label, href, icon }) => (
             <Link key={href} href={href} role="menuitem" onClick={() => setOpen(false)} className={itemClass}>
               <Icon>{icon}</Icon>
-              {label}
+              {t(label)}
             </Link>
           ))}
           <button type="button" role="menuitem" onClick={handleLogout} className={itemClass}>
@@ -140,7 +142,7 @@ function AccountMenu() {
               <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4" />
               <path d="M14 8l4 4-4 4M18 12H8" />
             </Icon>
-            Logout
+            {t("Logout")}
           </button>
         </div>
       )}
@@ -149,6 +151,7 @@ function AccountMenu() {
 }
 
 export default function UserNavber() {
+  const { t } = useLanguage();
   const pathname = usePathname();
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -180,7 +183,7 @@ export default function UserNavber() {
                       active ? "border-black/50" : "border-transparent hover:border-black/50"
                     }`}
                   >
-                    {label}
+                    {t(label)}
                   </Link>
                 </li>
               );
@@ -198,11 +201,11 @@ export default function UserNavber() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="What are you looking for?"
-              aria-label="Search products"
+              placeholder={t("What are you looking for?")}
+              aria-label={t("Search products")}
               className="h-full min-w-0 flex-1 bg-transparent text-xs text-black outline-none placeholder:text-black/50"
             />
-            <button type="submit" aria-label="Search" className="flex h-6 w-6 items-center justify-center">
+            <button type="submit" aria-label={t("Search")} className="flex h-6 w-6 items-center justify-center">
               <Icon>
                 <circle cx="11" cy="11" r="7" />
                 <path d="M20 20l-4-4" />
@@ -211,13 +214,13 @@ export default function UserNavber() {
           </form>
 
           <div className="flex items-center gap-4">
-            <Link href="/wishlist" aria-label="Wishlist" className="flex h-8 w-8 items-center justify-center">
+            <Link href="/wishlist" aria-label={t("Wishlist")} className="flex h-8 w-8 items-center justify-center">
               <Icon size={28}>
                 <path d="M12 20.5C4.5 16 3.5 11.5 3.5 9.5A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 8.5 2.3c0 2-1 6.5-8.5 11z" />
               </Icon>
             </Link>
 
-            <Link href="/cart" aria-label={`Cart, ${cartCount} items`} className="relative flex h-8 w-8 items-center justify-center">
+            <Link href="/cart" aria-label={t("Cart, {count} items", { count: cartCount })} className="relative flex h-8 w-8 items-center justify-center">
               <Icon size={28}>
                 <path d="M2 3h3l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6" />
                 <circle cx="9" cy="20" r="1.3" />

@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Inter } from "next/font/google";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { useLanguage } from "@/components/LanguageProvider";
 // ↓↓↓ replace this with your own image ↓↓↓
 import LoginImage from "@/assets/SignUP.jpg";
 
@@ -14,6 +16,7 @@ const inputClass =
   "w-full border-0 border-b border-black/50 bg-transparent pb-2 text-base text-black outline-none transition-colors placeholder:text-black/40 focus:border-black";
 
 export default function LoginForm() {
+  const { t } = useLanguage();
   const router = useRouter();
   const [form, setForm] = useState({ identifier: "", password: "" });
   const [error, setError] = useState("");
@@ -48,12 +51,15 @@ export default function LoginForm() {
 
   return (
     <section className="bg-white pb-[140px] pt-[60px] text-black">
+      <div className="mx-auto mb-8 max-w-[1170px] px-4">
+        <Breadcrumbs />
+      </div>
       <div className="grid w-full grid-cols-1 items-center lg:grid-cols-[805px_1fr]">
         {/* Left image */}
         <div className="relative h-[320px] w-full overflow-hidden bg-[#CBE4E8] sm:h-[460px] lg:h-[781px] lg:rounded-r">
           <Image
             src={LoginImage}
-            alt="Shopping cart, phone and shopping bags"
+            alt={t("Shopping cart, phone and shopping bags")}
             fill
             priority
             sizes="(min-width: 1024px) 805px, 100vw"
@@ -65,9 +71,9 @@ export default function LoginForm() {
         <div className="px-6 py-12 lg:py-0 lg:pl-[129px] lg:pr-8">
           <div className="mx-auto w-full max-w-[370px] lg:mx-0">
             <h1 className={`${inter.className} text-4xl font-medium tracking-wider text-black`}>
-              Log in to Exclusive
+              {t("Log in to Exclusive")}
             </h1>
-            <p className="mt-6 text-base">Enter your details below</p>
+            <p className="mt-6 text-base">{t("Enter your details below")}</p>
 
             <form onSubmit={handleSubmit} className="mt-12 flex flex-col">
               <input
@@ -75,8 +81,8 @@ export default function LoginForm() {
                 name="identifier"
                 value={form.identifier}
                 onChange={handleChange}
-                placeholder="Email or Phone Number"
-                aria-label="Email or Phone Number"
+                placeholder={t("Email or Phone Number")}
+                aria-label={t("Email or Phone Number")}
                 autoComplete="username"
                 required
                 className={inputClass}
@@ -86,8 +92,8 @@ export default function LoginForm() {
                 name="password"
                 value={form.password}
                 onChange={handleChange}
-                placeholder="Password"
-                aria-label="Password"
+                placeholder={t("Password")}
+                aria-label={t("Password")}
                 autoComplete="current-password"
                 required
                 className={`${inputClass} mt-10`}
@@ -95,7 +101,7 @@ export default function LoginForm() {
 
               {error && (
                 <p role="alert" className="mt-4 text-sm text-[#DB4444]">
-                  {error}
+                  {t(error)}
                 </p>
               )}
 
@@ -105,10 +111,10 @@ export default function LoginForm() {
                   disabled={loading}
                   className="h-14 w-[143px] rounded bg-[#DB4444] text-base font-medium text-white transition-colors hover:bg-[#c33a3a] disabled:opacity-60"
                 >
-                  {loading ? "Logging in..." : "Log In"}
+                  {loading ? t("Logging in...") : t("Log In")}
                 </button>
                 <Link href="/forgot-password" className="text-base text-[#DB4444] hover:underline">
-                  Forget Password?
+                  {t("Forget Password?")}
                 </Link>
               </div>
             </form>

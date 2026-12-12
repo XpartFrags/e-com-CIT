@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import star from "@/assets/star.png";
 import { useWishlist } from "@/lib/wishlist-temp";
 import { useCart } from "@/lib/cart-temp";
+import { useLanguage } from "@/components/LanguageProvider";
 
 /*
   ProductDesign = one product card (grey box, image, wishlist heart, quick view,
@@ -78,9 +80,11 @@ export default function ProductDesign({
   onQuickView,
   className = "",
 }) {
+  const { t } = useLanguage();
   const { has, toggle } = useWishlist();
   const { add } = useCart();
   const liked = has(id);
+  const translatedName = t(name);
 
   const hasRating = typeof rating === "number";
   const hasReviews = reviews !== undefined && reviews !== null;
@@ -104,7 +108,11 @@ export default function ProductDesign({
             type="button"
             onClick={() => toggle(id)}
             aria-pressed={liked}
-            aria-label={liked ? `Remove ${name} from wishlist` : `Add ${name} to wishlist`}
+            aria-label={
+              liked
+                ? t("Remove {name} from wishlist", { name: translatedName })
+                : t("Add {name} to wishlist", { name: translatedName })
+            }
             className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white hover:bg-gray-100"
           >
             <svg width="18" height="16" viewBox="0 0 18 16" fill={liked ? "black" : "none"} stroke="black" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -119,7 +127,7 @@ export default function ProductDesign({
           <button
             type="button"
             onClick={() => onQuickView?.({ id, name })}
-            aria-label={`Quick view ${name}`}
+            aria-label={t("Quick view {name}", { name: translatedName })}
             className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white hover:bg-gray-100"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -129,7 +137,13 @@ export default function ProductDesign({
           </button>
         </div>
 
-        <Image src={image} alt={name} width={width} height={height} style={{ width, height }} className="max-w-none object-contain" />
+        <Link
+          href={`/products/${id}`}
+          aria-label={t("View {name} details", { name: translatedName })}
+          className="flex items-center justify-center"
+        >
+          <Image src={image} alt={translatedName} width={width} height={height} style={{ width, height }} className="max-w-none object-contain" />
+        </Link>
 
         <button
           type="button"
@@ -140,11 +154,15 @@ export default function ProductDesign({
           }}
           className="absolute inset-x-0 bottom-0 h-10 translate-y-0 bg-black text-base font-medium text-white transition-transform duration-200 sm:translate-y-full sm:group-hover:translate-y-0 focus-visible:translate-y-0"
         >
-          {buttonLabel}
+          {t(buttonLabel)}
         </button>
       </div>
 
-      <h3 className="mt-4 text-base font-medium text-black">{name}</h3>
+      <h3 className="mt-4 text-base font-medium text-black">
+        <Link href={`/products/${id}`} className="hover:underline">
+          {translatedName}
+        </Link>
+      </h3>
 
       {ratingInline ? (
         <div className="mt-2 flex items-center gap-2">

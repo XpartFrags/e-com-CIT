@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Poppins, Inter } from "next/font/google";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { useLanguage } from "@/components/LanguageProvider";
 
 /* ---------- Images: add these files, or change the paths ---------- */
 import heroImg from "@/assets/about-hero.png";
@@ -13,42 +13,6 @@ import willImg from "@/assets/will-smith.png";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 const inter = Inter({ subsets: ["latin"], weight: ["500", "600"], display: "swap" });
-
-/* ---------- Breadcrumb: Home / About (built from the URL, slashes removed) ---------- */
-function Breadcrumb() {
-  const pathname = usePathname() || "/";
-  const segments = pathname.split("/").filter(Boolean);
-
-  const crumbs = [
-    { label: "Home", href: "/" },
-    ...segments.map((seg, i) => ({
-      label: decodeURIComponent(seg).replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase()),
-      href: "/" + segments.slice(0, i + 1).join("/"),
-    })),
-  ];
-
-  return (
-    <nav aria-label="Breadcrumb" className="text-sm leading-[21px]">
-      <ol className="flex items-center">
-        {crumbs.map((crumb, i) => {
-          const isLast = i === crumbs.length - 1;
-          return (
-            <li key={crumb.href} className="flex items-center">
-              {isLast ? (
-                <span aria-current="page" className="text-black">{crumb.label}</span>
-              ) : (
-                <>
-                  <Link href={crumb.href} className="text-black/50 hover:text-black">{crumb.label}</Link>
-                  <span className="mx-3 text-black/50" aria-hidden="true">/</span>
-                </>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-    </nav>
-  );
-}
 
 /* ---------- Icons (inline SVG) ---------- */
 function Svg({ size = 32, children }) {
@@ -153,32 +117,30 @@ function IconBadge({ name, active = false }) {
 
 /* ---------- Page ---------- */
 export default function About() {
+  const { t } = useLanguage();
   return (
     <main className={`${poppins.className} w-full overflow-x-hidden text-black`}>
       <div className="mx-auto max-w-[1170px] px-3 xl:px-0">
         <div className="pt-[80px]">
-          <Breadcrumb />
+          <Breadcrumbs />
         </div>
 
         {/* Our Story */}
         <section className="mt-[42px] flex flex-col items-center gap-10 lg:flex-row lg:gap-0">
           <div className="w-full lg:w-[525px] lg:shrink-0">
             <h1 className={`${inter.className} text-[54px] font-semibold leading-[64px] tracking-[0.06em]`}>
-              Our Story
+              {t("Our Story")}
             </h1>
             <p className="mt-10 text-base leading-[26px]">
-              Launced in 2015, Exclusive is South Asia’s premier online shopping makterplace with an active presense in
-              Bangladesh. Supported by wide range of tailored marketing, data and service solutions, Exclusive has
-              10,500 sallers and 300 brands and serves 3 millioons customers across the region.
+              {t("Launced in 2015, Exclusive is South Asia’s premier online shopping makterplace with an active presense in Bangladesh. Supported by wide range of tailored marketing, data and service solutions, Exclusive has 10,500 sallers and 300 brands and serves 3 millioons customers across the region.")}
             </p>
             <p className="mt-6 text-base leading-[26px]">
-              Exclusive has more than 1 Million products to offer, growing at a very fast. Exclusive offers a diverse
-              assotment in categories ranging from consumer.
+              {t("Exclusive has more than 1 Million products to offer, growing at a very fast. Exclusive offers a diverse assotment in categories ranging from consumer.")}
             </p>
           </div>
 
           <div className="relative h-[609px] w-full overflow-hidden rounded-l-[4px] lg:ml-auto lg:mr-[-135px] lg:w-[705px]">
-            <Image src={heroImg} alt="Two women holding shopping bags" fill priority className="object-cover" />
+            <Image src={heroImg} alt={t("Two women holding shopping bags")} fill priority className="object-cover" />
           </div>
         </section>
 
@@ -195,7 +157,7 @@ export default function About() {
             >
               <IconBadge name={s.icon} active={s.active} />
               <p className={`${inter.className} mt-6 text-[32px] font-semibold leading-[30px] tracking-[0.06em]`}>{s.value}</p>
-              <p className="mt-3 text-base leading-6">{s.label}</p>
+              <p className="mt-3 text-base leading-6">{t(s.label)}</p>
             </div>
           ))}
         </section>
@@ -205,14 +167,14 @@ export default function About() {
           {team.map((m) => (
             <article key={m.name}>
               <div className="relative h-[430px] w-full bg-[#F5F5F5]">
-                <Image src={m.img} alt={m.name} fill className="object-contain object-bottom" />
+                <Image src={m.img} alt={t(m.name)} fill className="object-contain object-bottom" />
               </div>
-              <h3 className={`${inter.className} mt-8 text-[32px] font-medium leading-[30px] tracking-[0.06em]`}>{m.name}</h3>
-              <p className="mt-3 text-base leading-6">{m.role}</p>
+              <h3 className={`${inter.className} mt-8 text-[32px] font-medium leading-[30px] tracking-[0.06em]`}>{t(m.name)}</h3>
+              <p className="mt-3 text-base leading-6">{t(m.role)}</p>
               <div className="mt-4 flex items-center gap-4">
-                <a href="#" aria-label={`${m.name} on Twitter`}>{icons.twitter}</a>
-                <a href="#" aria-label={`${m.name} on Instagram`}>{icons.instagram}</a>
-                <a href="#" aria-label={`${m.name} on LinkedIn`} className="text-2xl leading-6">in</a>
+                <a href="#" aria-label={t("{name} on Twitter", { name: t(m.name) })}>{icons.twitter}</a>
+                <a href="#" aria-label={t("{name} on Instagram", { name: t(m.name) })}>{icons.instagram}</a>
+                <a href="#" aria-label={t("{name} on LinkedIn", { name: t(m.name) })} className="text-2xl leading-6">in</a>
               </div>
             </article>
           ))}
@@ -223,8 +185,8 @@ export default function About() {
           {services.map((s) => (
             <div key={s.title} className="flex flex-col items-center text-center">
               <IconBadge name={s.icon} />
-              <h4 className="mt-6 text-xl font-semibold leading-7">{s.title}</h4>
-              <p className="mt-2 text-sm leading-[21px]">{s.text}</p>
+              <h4 className="mt-6 text-xl font-semibold leading-7">{t(s.title)}</h4>
+              <p className="mt-2 text-sm leading-[21px]">{t(s.text)}</p>
             </div>
           ))}
         </section>

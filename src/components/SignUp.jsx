@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Inter } from "next/font/google";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { useLanguage } from "@/components/LanguageProvider";
 // ↓↓↓ replace this with your own image ↓↓↓
 import SignUpImage from "@/assets/SignUP.jpg";
 
@@ -25,6 +27,7 @@ function GoogleIcon() {
 }
 
 export default function SignUpForm() {
+  const { t } = useLanguage();
   const router = useRouter();
   const [form, setForm] = useState({ name: "", identifier: "", password: "" });
   const [error, setError] = useState("");
@@ -65,12 +68,15 @@ export default function SignUpForm() {
   return (
     // 60px gap on top, 140px gap on bottom
     <section className="bg-white pb-[140px] pt-[60px] text-black">
+      <div className="mx-auto mb-8 max-w-[1170px] px-4">
+        <Breadcrumbs />
+      </div>
       <div className="grid w-full grid-cols-1 items-center lg:grid-cols-[805px_1fr]">
         {/* Left image */}
         <div className="relative h-[320px] w-full overflow-hidden bg-[#CBE4E8] sm:h-[460px] lg:h-[781px] lg:rounded-r">
           <Image
             src={SignUpImage}
-            alt="Shopping cart, phone and shopping bags"
+            alt={t("Shopping cart, phone and shopping bags")}
             fill
             priority
             sizes="(min-width: 1024px) 805px, 100vw"
@@ -82,9 +88,9 @@ export default function SignUpForm() {
         <div className="px-6 py-12 lg:py-0 lg:pl-[129px] lg:pr-8">
           <div className="mx-auto w-full max-w-[370px] lg:mx-0">
             <h1 className={`${inter.className} text-4xl font-medium tracking-wider text-black`}>
-              Create an account
+              {t("Create an account")}
             </h1>
-            <p className="mt-6 text-base">Enter your details below</p>
+            <p className="mt-6 text-base">{t("Enter your details below")}</p>
 
             <form onSubmit={handleSubmit} className="mt-12 flex flex-col">
               <input
@@ -92,8 +98,8 @@ export default function SignUpForm() {
                 name="name"
                 value={form.name}
                 onChange={handleChange}
-                placeholder="Name"
-                aria-label="Name"
+                placeholder={t("Name")}
+                aria-label={t("Name")}
                 autoComplete="name"
                 required
                 className={inputClass}
@@ -103,8 +109,8 @@ export default function SignUpForm() {
                 name="identifier"
                 value={form.identifier}
                 onChange={handleChange}
-                placeholder="Email or Phone Number"
-                aria-label="Email or Phone Number"
+                placeholder={t("Email or Phone Number")}
+                aria-label={t("Email or Phone Number")}
                 autoComplete="username"
                 required
                 className={`${inputClass} mt-10`}
@@ -114,8 +120,8 @@ export default function SignUpForm() {
                 name="password"
                 value={form.password}
                 onChange={handleChange}
-                placeholder="Password"
-                aria-label="Password"
+                placeholder={t("Password")}
+                aria-label={t("Password")}
                 autoComplete="new-password"
                 required
                 className={`${inputClass} mt-10`}
@@ -123,7 +129,7 @@ export default function SignUpForm() {
 
               {error && (
                 <p role="alert" className="mt-4 text-sm text-[#DB4444]">
-                  {error}
+                  {t(error)}
                 </p>
               )}
 
@@ -132,7 +138,7 @@ export default function SignUpForm() {
                 disabled={loading}
                 className="mt-10 h-14 w-full rounded bg-[#DB4444] text-base font-medium text-white transition-colors hover:bg-[#c33a3a] disabled:opacity-60"
               >
-                {loading ? "Creating..." : "Create Account"}
+                {loading ? t("Creating...") : t("Create Account")}
               </button>
 
               <button
@@ -141,17 +147,17 @@ export default function SignUpForm() {
                 className="mt-4 flex h-14 w-full items-center justify-center gap-4 rounded border border-black/40 bg-white text-base text-black transition-colors hover:bg-gray-50"
               >
                 <GoogleIcon />
-                Sign up with Google
+                {t("Sign up with Google")}
               </button>
             </form>
 
             <p className="mt-8 flex items-center justify-center gap-4 text-base text-black/70">
-              Already have account?
+              {t("Already have account?")}{" "}
               <Link
                 href="/login"
                 className="border-b border-black/50 pb-1 text-black transition-colors hover:border-black"
-              >
-                Log in
+              > 
+                {t("Log In")}
               </Link>
             </p>
           </div>

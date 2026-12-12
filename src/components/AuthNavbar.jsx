@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Inter } from "next/font/google";
 import { useCart } from "@/lib/cart-temp";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const inter = Inter({ subsets: ["latin"], weight: ["700"] });
 
@@ -21,6 +22,7 @@ export default function AuthNavbar() {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const { count: cartCount } = useCart();
+  const { t } = useLanguage();
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -53,7 +55,7 @@ export default function AuthNavbar() {
                         : "border-transparent hover:border-black/50"
                     }`}
                   >
-                    {label}
+                    {t(label)}
                   </Link>
                 </li>
               );
@@ -71,11 +73,11 @@ export default function AuthNavbar() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="What are you looking for?"
-              aria-label="Search products"
+              placeholder={t("What are you looking for?")}
+              aria-label={t("Search products")}
               className="h-full min-w-0 flex-1 bg-transparent text-xs text-black outline-none placeholder:text-black/50"
             />
-            <button type="submit" aria-label="Search" className="flex h-6 w-6 items-center justify-center">
+            <button type="submit" aria-label={t("Search")} className="flex h-6 w-6 items-center justify-center">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" />
                 <path d="M20 20l-4-4" />
@@ -84,7 +86,7 @@ export default function AuthNavbar() {
           </form>
           <Link
             href="/cart"
-            aria-label={`Cart, ${cartCount} items`}
+            aria-label={t("Cart, {count} items", { count: cartCount })}
             className="relative flex h-8 w-8 items-center justify-center"
           >
             <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

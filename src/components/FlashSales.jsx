@@ -4,13 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Inter } from "next/font/google";
 import { useEffect, useState } from "react";
-import FlashSales1 from "@/assets/FlashSales-1.png";
-import FlashSales2 from "@/assets/FlashSales-2.png";
-import FlashSales3 from "@/assets/FlashSales-3.png";
-import FlashSales4 from "@/assets/FlashSales-4.png";
 import star from "@/assets/star.png";
 import { useWishlist } from "@/lib/wishlist-temp";
 import { useCart } from "@/lib/cart-temp";
+import { FLASH_SALE_PRODUCTS as PRODUCTS } from "@/data/product-catalog";
+import { useLanguage } from "@/components/LanguageProvider";
 
 // Inter font for the title and timer numbers (loaded here, so no layout change is needed)
 const inter = Inter({ subsets: ["latin"], weight: ["600", "700"] });
@@ -19,19 +17,13 @@ const inter = Inter({ subsets: ["latin"], weight: ["600", "700"] });
 // Kept only in React state (no localStorage), so every refresh starts it again.
 const START_SECONDS = ((3 * 24 + 23) * 60 + 19) * 60 + 56;
 
-const PRODUCTS = [
-  { id: 1, name: "HAVIT HV-G92 Gamepad", image: FlashSales1, width: 190, height: 180, discount: 40, price: 120, oldPrice: 160, rating: 5, reviews: 88 },
-  { id: 2, name: "AK-900 Wired Keyboard", image: FlashSales2, width: 190, height: 101, discount: 35, price: 960, oldPrice: 1160, rating: 4, reviews: 75 },
-  { id: 3, name: "IPS LCD Gaming Monitor", image: FlashSales3, width: 170, height: 129, discount: 30, price: 370, oldPrice: 400, rating: 5, reviews: 99 },
-  { id: 4, name: "S-Series Comfort Chair", image: FlashSales4, width: 107, height: 180, discount: 25, price: 375, oldPrice: 400, rating: 4.5, reviews: 99 },
-];
-
 const pad = (n) => String(n).padStart(2, "0");
 
 function TimeBlock({ label, value }) {
+  const { t } = useLanguage();
   return (
     <div className="flex flex-col">
-      <span className="text-xs font-medium text-black">{label}</span>
+      <span className="text-xs font-medium text-black">{t(label)}</span>
       <span className={`${inter.className} text-[32px] font-bold leading-[30px] tracking-wider text-black`}>{pad(value)}</span>
     </div>
   );
@@ -66,8 +58,9 @@ function Star({ fill }) {
 }
 
 function Stars({ rating }) {
+  const { t } = useLanguage();
   return (
-    <div className="flex gap-[3px]" role="img" aria-label={`${rating} out of 5 stars`}>
+    <div className="flex gap-[3px]" role="img" aria-label={t("{rating} out of 5 stars", { rating })}>
       {[0, 1, 2, 3, 4].map((i) => (
         <Star key={i} fill={Math.max(0, Math.min(1, rating - i))} />
       ))}
@@ -77,9 +70,11 @@ function Stars({ rating }) {
 
 function ProductCard({ product }) {
   const { name, image, width, height, discount, price, oldPrice, rating, reviews } = product;
+  const { t } = useLanguage();
   const { has, toggle } = useWishlist();
   const { add } = useCart();
   const liked = has(product.id);
+  const translatedName = t(name);
 
   return (
     <article className="w-full">
@@ -91,7 +86,11 @@ function ProductCard({ product }) {
             type="button"
             onClick={() => toggle(product.id)}
             aria-pressed={liked}
-            aria-label={liked ? `Remove ${name} from wishlist` : `Add ${name} to wishlist`}
+            aria-label={
+              liked
+                ? t("Remove {name} from wishlist", { name: translatedName })
+                : t("Add {name} to wishlist", { name: translatedName })
+            }
             className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white hover:bg-gray-100"
           >
             <svg width="18" height="16" viewBox="0 0 18 16" fill={liked ? "black" : "none"} stroke="black" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -103,7 +102,7 @@ function ProductCard({ product }) {
               />
             </svg>
           </button>
-          <button type="button" aria-label={`Quick view ${name}`} className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white hover:bg-gray-100">
+          <button type="button" aria-label={t("Quick view {name}", { name: translatedName })} className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white hover:bg-gray-100">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
               <circle cx="12" cy="12" r="3" />
@@ -111,18 +110,28 @@ function ProductCard({ product }) {
           </button>
         </div>
 
-        <Image src={image} alt={name} width={width} height={height} style={{ width, height }} className="max-w-none object-contain" />
+        <Link
+          href={`/products/${product.id}`}
+          aria-label={t("View {name} details", { name: translatedName })}
+          className="flex items-center justify-center"
+        >
+          <Image src={image} alt={translatedName} width={width} height={height} style={{ width, height }} className="max-w-none object-contain" />
+        </Link>
 
         <button
           type="button"
           onClick={() => add(product)}
           className="absolute inset-x-0 bottom-0 h-10 translate-y-0 bg-black text-base font-medium text-white transition-transform duration-200 sm:translate-y-full sm:group-hover:translate-y-0 focus-visible:translate-y-0"
         >
-          Add To Cart
+          {t("Add To Cart")}
         </button>
       </div>
 
-      <h3 className="mt-4 text-base font-medium text-black">{name}</h3>
+      <h3 className="mt-4 text-base font-medium text-black">
+        <Link href={`/products/${product.id}`} className="hover:underline">
+          {translatedName}
+        </Link>
+      </h3>
       <p className="mt-2 flex gap-3 text-base font-medium">
         <span className="text-[#DB4444]">${price}</span>
         <span className="text-black/50 line-through">${oldPrice}</span>
@@ -136,6 +145,7 @@ function ProductCard({ product }) {
 }
 
 function FlashSalesSection() {
+  const { t } = useLanguage();
   const [left, setLeft] = useState(START_SECONDS);
   const [items, setItems] = useState(PRODUCTS);
 
@@ -159,14 +169,14 @@ function FlashSalesSection() {
       <div className="mx-auto max-w-[1170px] px-4 pb-16 pt-[165px]">
         <div className="flex items-center gap-4">
           <span className="h-10 w-5 rounded bg-[#DB4444]" />
-          <span className="text-base font-semibold text-[#DB4444]">Today’s</span>
+          <span className="text-base font-semibold text-[#DB4444]">{t("Today’s")}</span>
         </div>
 
         <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-wrap items-end gap-8 md:gap-20">
-            <h2 className={`${inter.className} text-4xl font-semibold tracking-wider text-black`}>Flash Sales</h2>
+            <h2 className={`${inter.className} text-4xl font-semibold tracking-wider text-black`}>{t("Flash Sales")}</h2>
 
-            <div className="flex items-end gap-4" role="timer" aria-label="Time left for flash sales">
+            <div className="flex items-end gap-4" role="timer" aria-label={t("Time left for flash sales")}>
               <TimeBlock label="Days" value={days} />
               <Colon />
               <TimeBlock label="Hours" value={hours} />
@@ -178,12 +188,12 @@ function FlashSalesSection() {
           </div>
 
           <div className="flex gap-2">
-            <button type="button" onClick={prevCard} aria-label="Previous products" className="flex h-[46px] w-[46px] items-center justify-center rounded-full bg-[#F5F5F5] hover:bg-gray-200">
+            <button type="button" onClick={prevCard} aria-label={t("Previous products")} className="flex h-[46px] w-[46px] items-center justify-center rounded-full bg-[#F5F5F5] hover:bg-gray-200">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M20 12H4m6-6-6 6 6 6" />
               </svg>
             </button>
-            <button type="button" onClick={next} aria-label="Next products" className="flex h-[46px] w-[46px] items-center justify-center rounded-full bg-[#F5F5F5] hover:bg-gray-200">
+            <button type="button" onClick={next} aria-label={t("Next products")} className="flex h-[46px] w-[46px] items-center justify-center rounded-full bg-[#F5F5F5] hover:bg-gray-200">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 12h16m-6-6 6 6-6 6" />
               </svg>
@@ -203,7 +213,7 @@ function FlashSalesSection() {
             href="/products"
             className="flex h-14 w-[234px] items-center justify-center rounded bg-[#DB4444] text-base font-medium text-white transition-colors hover:bg-[#c33a3a]"
           >
-            View All Products
+            {t("View All Products")}
           </Link>
         </div>
       </div>
@@ -274,6 +284,7 @@ const ICONS = {
 const CATEGORIES = ["Phones", "Computers", "SmartWatch", "Camera", "HeadPhones", "Gaming"];
 
 function Categories() {
+  const { t } = useLanguage();
   const [items, setItems] = useState(CATEGORIES);
   const [active, setActive] = useState("Camera");
 
@@ -287,21 +298,21 @@ function Categories() {
         <div className="border-t border-black/30 pb-16 pt-20">
           <div className="flex items-center gap-4">
             <span className="h-10 w-5 rounded bg-[#DB4444]" />
-            <span className="text-base font-semibold text-[#DB4444]">Categories</span>
+            <span className="text-base font-semibold text-[#DB4444]">{t("Categories")}</span>
           </div>
 
           <div className="mt-6 flex items-end justify-between gap-6">
             <h2 className={`${inter.className} text-4xl font-semibold tracking-wider text-black`}>
-              Browse By Category
+              {t("Browse By Category")}
             </h2>
 
             <div className="flex gap-2">
-              <button type="button" onClick={prev} aria-label="Previous categories" className="flex h-[46px] w-[46px] items-center justify-center rounded-full bg-[#F5F5F5] hover:bg-gray-200">
+              <button type="button" onClick={prev} aria-label={t("Previous categories")} className="flex h-[46px] w-[46px] items-center justify-center rounded-full bg-[#F5F5F5] hover:bg-gray-200">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M20 12H4m6-6-6 6 6 6" />
                 </svg>
               </button>
-              <button type="button" onClick={next} aria-label="Next categories" className="flex h-[46px] w-[46px] items-center justify-center rounded-full bg-[#F5F5F5] hover:bg-gray-200">
+              <button type="button" onClick={next} aria-label={t("Next categories")} className="flex h-[46px] w-[46px] items-center justify-center rounded-full bg-[#F5F5F5] hover:bg-gray-200">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M4 12h16m-6-6 6 6-6 6" />
                 </svg>
@@ -325,7 +336,7 @@ function Categories() {
                   }`}
                 >
                   {ICONS[name]}
-                  <span className="text-base">{name}</span>
+                  <span className="text-base">{t(name)}</span>
                 </button>
               );
             })}

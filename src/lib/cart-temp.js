@@ -42,7 +42,11 @@ function save(nextItems) {
   emit();
 }
 
-function add(item) {
+function add(item, quantity = 1) {
+  if (!Number.isInteger(quantity) || quantity < 1) {
+    throw new RangeError("Added cart quantity must be a positive integer.");
+  }
+
   initialize();
   const normalizedItem = {
     ...item,
@@ -53,10 +57,10 @@ function add(item) {
     found
       ? items.map((current) =>
           current.id === normalizedItem.id
-            ? { ...current, qty: current.qty + 1 }
+            ? { ...current, qty: current.qty + quantity }
             : current,
         )
-      : [...items, { ...normalizedItem, qty: 1 }],
+      : [...items, { ...normalizedItem, qty: quantity }],
   );
 }
 

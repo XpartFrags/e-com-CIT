@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { useLanguage } from "@/components/LanguageProvider";
 
 // Empty until the logged-in user's data is loaded from /api/me
 const INITIAL_PROFILE = {
@@ -63,6 +65,7 @@ function Field({ label, name, value, onChange, type = "text", placeholder, autoC
 }
 
 export default function Settings() {
+  const { t } = useLanguage();
   const pathname = usePathname();
   const [initial, setInitial] = useState(INITIAL_PROFILE);
   const [form, setForm] = useState(INITIAL_PROFILE);
@@ -140,17 +143,9 @@ export default function Settings() {
       <div className="mx-auto max-w-[1170px] px-4">
         {/* breadcrumb + welcome */}
         <div className="flex flex-wrap items-center justify-between gap-4 text-sm">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-3">
-            <Link href="/" className="text-black/50 transition-colors hover:text-black">
-              Home
-            </Link>
-            <span className="text-black/50" aria-hidden="true">
-              /
-            </span>
-            <span aria-current="page">My Account</span>
-          </nav>
+          <Breadcrumbs />
           <p>
-            Welcome!{" "}
+            {t("Welcome!")}{" "}
             <span className="text-[#DB4444]">{userName}</span>
           </p>
         </div>
@@ -162,10 +157,10 @@ export default function Settings() {
               <div key={group.title}>
                 {group.href ? (
                   <Link href={group.href} className="text-base font-medium text-black">
-                    {group.title}
+                    {t(group.title)}
                   </Link>
                 ) : (
-                  <h2 className="text-base font-medium text-black">{group.title}</h2>
+                  <h2 className="text-base font-medium text-black">{t(group.title)}</h2>
                 )}
                 {group.links.length > 0 && (
                   <ul className="ml-9 mt-4 flex flex-col gap-2">
@@ -180,7 +175,7 @@ export default function Settings() {
                               active ? "text-[#DB4444]" : "text-black/50 hover:text-black"
                             }`}
                           >
-                            {label}
+                            {t(label)}
                           </Link>
                         </li>
                       );
@@ -196,21 +191,21 @@ export default function Settings() {
             onSubmit={handleSubmit}
             className="rounded bg-white px-6 py-10 shadow-[0px_1px_13px_rgba(0,0,0,0.1)] sm:px-20"
           >
-            <h1 className="text-xl font-medium text-[#DB4444]">Edit Your Profile</h1>
+            <h1 className="text-xl font-medium text-[#DB4444]">{t("Edit Your Profile")}</h1>
 
             <div className="mt-4 grid grid-cols-1 gap-x-[50px] gap-y-6 sm:grid-cols-2">
-              <Field label="First Name" name="firstName" value={form.firstName} onChange={handleChange} autoComplete="given-name" />
-              <Field label="Last Name" name="lastName" value={form.lastName} onChange={handleChange} autoComplete="family-name" />
-              <Field label="Email" name="email" type="email" value={form.email} onChange={handleChange} placeholder="Add your email" autoComplete="email" />
-              <Field label="Address" name="address" value={form.address} onChange={handleChange} placeholder="Add your address" autoComplete="street-address" />
+              <Field label={t("First Name")} name="firstName" value={form.firstName} onChange={handleChange} autoComplete="given-name" />
+              <Field label={t("Last Name")} name="lastName" value={form.lastName} onChange={handleChange} autoComplete="family-name" />
+              <Field label={t("Email")} name="email" type="email" value={form.email} onChange={handleChange} placeholder={t("Add your email")} autoComplete="email" />
+              <Field label={t("Address")} name="address" value={form.address} onChange={handleChange} placeholder={t("Add your address")} autoComplete="street-address" />
             </div>
 
             <fieldset className="mt-6">
-              <legend className={labelClass}>Password Changes</legend>
+              <legend className={labelClass}>{t("Password Changes")}</legend>
               <div className="flex flex-col gap-4">
-                <Field name="currentPassword" type="password" value={form.currentPassword} onChange={handleChange} placeholder="Current Passwod" autoComplete="current-password" />
-                <Field name="newPassword" type="password" value={form.newPassword} onChange={handleChange} placeholder="New Passwod" autoComplete="new-password" />
-                <Field name="confirmPassword" type="password" value={form.confirmPassword} onChange={handleChange} placeholder="Confirm New Passwod" autoComplete="new-password" />
+                <Field name="currentPassword" type="password" value={form.currentPassword} onChange={handleChange} placeholder={t("Current Passwod")} autoComplete="current-password" />
+                <Field name="newPassword" type="password" value={form.newPassword} onChange={handleChange} placeholder={t("New Passwod")} autoComplete="new-password" />
+                <Field name="confirmPassword" type="password" value={form.confirmPassword} onChange={handleChange} placeholder={t("Confirm New Passwod")} autoComplete="new-password" />
               </div>
             </fieldset>
 
@@ -221,20 +216,20 @@ export default function Settings() {
                   message.type === "error" ? "text-[#DB4444]" : "text-green-600"
                 }`}
               >
-                {message.text}
+                {t(message.text)}
               </p>
             )}
 
             <div className="mt-8 flex items-center justify-end gap-8">
               <button type="button" onClick={handleCancel} className="text-base text-black transition-opacity hover:opacity-60">
-                Cancel
+                {t("Cancel")}
               </button>
               <button
                 type="submit"
                 disabled={saving}
                 className="h-14 w-[214px] rounded bg-[#DB4444] text-base font-medium text-white transition-colors hover:bg-[#c33a3a] disabled:opacity-60"
               >
-                {saving ? "Saving..." : "Save Changes"}
+                {saving ? t("Saving...") : t("Save Changes")}
               </button>
             </div>
           </form>

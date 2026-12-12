@@ -1,24 +1,30 @@
+"use client";
+
 import Link from "next/link";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function TopBar() {
+  const { locale, setLocale, t } = useLanguage();
+
   return (
     <div className="bg-black text-white">
       <div className="relative mx-auto flex h-12 max-w-[1170px] items-center justify-center px-4 text-sm">
         <p className="text-center">
-          Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!{" "}
+          {t("Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!")}{" "}
           <Link href="/shop" className="ml-2 font-semibold underline underline-offset-4">
-            ShopNow
+            {t("ShopNow")}
           </Link>
         </p>
 
         {/* Language selector */}
         <div className="absolute right-4 hidden items-center md:flex">
           <label htmlFor="language" className="sr-only">
-            Language
+            {t("Language")}
           </label>
           <select
             id="language"
-            defaultValue="en"
+            value={locale}
+            onChange={(event) => setLocale(event.target.value)}
             className="cursor-pointer appearance-none bg-transparent pr-6 text-sm text-white focus:outline-none"
           >
             <option value="en" className="text-black">English</option>

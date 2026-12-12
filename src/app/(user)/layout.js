@@ -3,6 +3,7 @@ import "@/app/globals.css";
 import Footer from "@/components/Footer";
 import TopBar from "@/components/TopBar";
 import UserNavber from "@/components/UserNavber";
+import { LanguageProvider } from "@/components/LanguageProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,10 +27,12 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <TopBar />
-        <UserNavber />
-        {children}
-        <Footer />
+        <LanguageProvider>
+          <TopBar />
+          <UserNavber />
+          {children}
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );
