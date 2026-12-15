@@ -14,7 +14,17 @@ const poppins = Poppins({
 /* ---------- Icons ---------- */
 function PhoneIcon() {
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="white"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
     </svg>
   );
@@ -22,7 +32,17 @@ function PhoneIcon() {
 
 function MailIcon() {
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="white"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <rect x="2" y="4" width="20" height="16" rx="1" />
       <path d="m2 5 10 8 10-8" />
     </svg>
@@ -44,7 +64,6 @@ function Field({ name, type = "text", placeholder }) {
         aria-label={placeholder}
         className={`peer ${inputClass} placeholder-transparent`}
       />
-      {/* Placeholder with red asterisk, hidden once the user types */}
       <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base text-black/50 peer-[:not(:placeholder-shown)]:hidden">
         {placeholder} <span className="text-[#DB4444]/70">*</span>
       </span>
@@ -65,7 +84,9 @@ export default function Contact() {
   };
 
   return (
-    <main className={`${poppins.className} mx-auto w-full max-w-[1170px] px-3 text-black xl:px-0`}>
+    <main
+      className={`${poppins.className} mx-auto w-full max-w-[1170px] px-3 pb-[140px] text-black xl:px-0`}
+    >
       <div className="min-h-[558px]">
         <div className="pt-0">
           <Breadcrumbs />
@@ -80,8 +101,12 @@ export default function Contact() {
               </span>
               <h2 className="text-base font-medium">{t("Call To Us")}</h2>
             </div>
-            <p className="mt-6 text-sm leading-[21px]">{t("We are available 24/7, 7 days a week.")}</p>
-            <p className="mt-4 text-sm leading-[21px]">{t("Phone: +8801611112222")}</p>
+            <p className="mt-6 text-sm leading-[21px]">
+              {t("We are available 24/7, 7 days a week.")}
+            </p>
+            <p className="mt-4 text-sm leading-[21px]">
+              {t("Phone: +8801611112222")}
+            </p>
 
             <hr className="my-8 border-t border-black/60" />
 
@@ -94,8 +119,12 @@ export default function Contact() {
             <p className="mt-6 text-sm leading-[21px]">
               {t("Fill out our form and we will contact you within 24 hours.")}
             </p>
-            <p className="mt-4 text-sm leading-[21px]">{t("Emails: customer@exclusive.com")}</p>
-            <p className="mt-4 text-sm leading-[21px]">{t("Emails: support@exclusive.com")}</p>
+            <p className="mt-4 text-sm leading-[21px]">
+              {t("Emails: customer@exclusive.com")}
+            </p>
+            <p className="mt-4 text-sm leading-[21px]">
+              {t("Emails: support@exclusive.com")}
+            </p>
           </aside>
 
           {/* Right card */}
