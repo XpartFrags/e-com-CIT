@@ -282,6 +282,14 @@ const ICONS = {
 };
 
 const CATEGORIES = ["Phones", "Computers", "SmartWatch", "Camera", "HeadPhones", "Gaming"];
+const CATEGORY_LINKS = {
+  Phones: "/products/electronics",
+  Computers: "/products/electronics",
+  SmartWatch: "/products/electronics",
+  Camera: "/products/electronics",
+  HeadPhones: "/products/electronics",
+  Gaming: "/products/gaming",
+};
 
 function Categories() {
   const { t } = useLanguage();
@@ -324,11 +332,11 @@ function Categories() {
             {items.map((name) => {
               const selected = active === name;
               return (
-                <button
+                <Link
                   key={name}
-                  type="button"
+                  href={CATEGORY_LINKS[name]}
                   onClick={() => setActive(name)}
-                  aria-pressed={selected}
+                  aria-current={selected ? "page" : undefined}
                   className={`flex h-[145px] w-full flex-col items-center justify-center gap-4 rounded border transition-colors ${
                     selected
                       ? "border-[#DB4444] bg-[#DB4444] text-white"
@@ -337,7 +345,7 @@ function Categories() {
                 >
                   {ICONS[name]}
                   <span className="text-base">{t(name)}</span>
-                </button>
+                </Link>
               );
             })}
           </div>

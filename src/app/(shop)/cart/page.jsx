@@ -45,27 +45,33 @@ export default function CartPage() {
                   key={item.id}
                   className="grid grid-cols-1 items-center gap-5 rounded bg-white px-6 py-6 shadow-[0_1px_13px_rgba(0,0,0,0.08)] sm:grid-cols-[minmax(0,2fr)_0.8fr_1fr_0.8fr]"
                 >
-                  <div className="flex items-center gap-4">
-                    {item.image && (
-                      <div className="relative flex h-14 w-14 shrink-0 items-center justify-center">
-                        <button
-                          type="button"
-                          onClick={() => remove(item.id)}
-                          aria-label={t("Remove {name} from cart", { name: t(item.name) })}
-                          className="absolute -left-2 -top-2 z-10 flex h-4 w-4 items-center justify-center rounded-full bg-[#DB4444] text-xs leading-none text-white"
-                        >
-                          ×
-                        </button>
-                        <Image
-                          src={item.image}
-                          alt=""
-                          width={56}
-                          height={56}
-                          className="h-full w-full object-contain"
-                        />
-                      </div>
-                    )}
-                    <span className="font-medium">{t(item.name)}</span>
+                  <div className="relative flex items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => remove(item.id)}
+                      aria-label={t("Remove {name} from cart", { name: t(item.name) })}
+                      className="absolute -left-2 -top-2 z-10 flex h-4 w-4 items-center justify-center rounded-full bg-[#DB4444] text-xs leading-none text-white"
+                    >
+                      ×
+                    </button>
+                    <Link
+                      href={`/products/${item.id}`}
+                      aria-label={t("View {name} details", { name: t(item.name) })}
+                      className="flex items-center gap-4 rounded transition-colors hover:text-[#DB4444]"
+                    >
+                      {item.image && (
+                        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded hover:bg-[#F5F5F5]">
+                          <Image
+                            src={item.image}
+                            alt=""
+                            width={56}
+                            height={56}
+                            className="h-full w-full object-contain"
+                          />
+                        </span>
+                      )}
+                      <span className="font-medium">{t(item.name)}</span>
+                    </Link>
                   </div>
 
                   <div className="flex justify-between sm:block">

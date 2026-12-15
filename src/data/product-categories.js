@@ -20,7 +20,13 @@ export const PRODUCT_CATEGORIES = [
   {
     slug: "electronics",
     label: "Electronics",
-    productCategories: ["Electronics", "Gaming"],
+    productCategories: ["Electronics"],
+    subcategories: [],
+  },
+  {
+    slug: "gaming",
+    label: "Gaming",
+    productCategories: ["Gaming"],
     subcategories: [],
   },
   {

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Inter } from "next/font/google";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -21,6 +20,7 @@ export default function LoginForm() {
   const [form, setForm] = useState({ identifier: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [resetMessage, setResetMessage] = useState(false);
 
   const handleChange = (e) =>
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -113,10 +113,22 @@ export default function LoginForm() {
                 >
                   {loading ? t("Logging in...") : t("Log In")}
                 </button>
-                <Link href="/forgot-password" className="text-base text-[#DB4444] hover:underline">
+                <button
+                  type="button"
+                  onClick={() => setResetMessage(true)}
+                  className="text-base text-[#DB4444] hover:underline"
+                >
                   {t("Forget Password?")}
-                </Link>
+                </button>
               </div>
+              {resetMessage && (
+                <p
+                  role="status"
+                  className="mt-6 rounded border border-[#F1D48A] bg-[#FFF9E6] px-4 py-3 text-sm leading-6 text-[#5C4818]"
+                >
+                  {t("Password reset will be available once the site is connected to a server.")}
+                </p>
+              )}
             </form>
           </div>
         </div>
