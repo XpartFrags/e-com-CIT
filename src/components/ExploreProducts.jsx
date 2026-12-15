@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Inter } from "next/font/google";
 // ↓↓↓ replace these with your own images ↓↓↓
 import star from "@/assets/star.png";
@@ -37,6 +38,7 @@ function Star({ fill }) {
 
 function Stars({ rating }) {
   const { t } = useLanguage();
+  const router = useRouter();
   return (
     <div className="flex gap-[3px]" role="img" aria-label={t("{rating} out of 5 stars", { rating })}>
       {[0, 1, 2, 3, 4].map((i) => (
@@ -82,7 +84,7 @@ function ProductCard({ product }) {
             type="button"
             onClick={() => {
               if (!liked) toggle(product.id);
-              window.location.assign("/whitelist");
+              router.push("/whitelist");
             }}
             aria-label={t("Add {name} to wishlist", { name: translatedName })}
             className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white hover:bg-gray-100"

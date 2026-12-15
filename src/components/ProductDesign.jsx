@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import star from "@/assets/star.png";
 import { useWishlist } from "@/lib/wishlist-temp";
 import { useCart } from "@/lib/cart-temp";
@@ -81,6 +82,7 @@ export default function ProductDesign({
   className = "",
 }) {
   const { t } = useLanguage();
+  const router = useRouter();
   const { has, toggle } = useWishlist();
   const { add } = useCart();
   const liked = has(id);
@@ -129,7 +131,7 @@ export default function ProductDesign({
             onClick={() => {
               if (!liked) toggle(id);
               onQuickView?.({ id, name });
-              window.location.assign("/whitelist");
+              router.push("/whitelist");
             }}
             aria-label={t("Add {name} to wishlist", { name: translatedName })}
             className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white hover:bg-gray-100"
