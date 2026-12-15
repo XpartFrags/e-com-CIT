@@ -126,7 +126,11 @@ export default function ProductDesign({
           </button>
           <button
             type="button"
-            onClick={() => onQuickView?.({ id, name })}
+            onClick={() => {
+              if (!liked) toggle(id);
+              onQuickView?.({ id, name });
+              window.location.assign("/whitelist");
+            }}
             aria-label={t("Quick view {name}", { name: translatedName })}
             className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white hover:bg-gray-100"
           >
