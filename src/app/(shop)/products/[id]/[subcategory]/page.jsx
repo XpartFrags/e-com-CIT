@@ -1,14 +1,13 @@
 import { notFound } from "next/navigation";
 import ProductsPage from "@/components/ProductsPage";
-import { findProductCategory } from "@/data/product-categories";
+import { PRODUCT_CATEGORIES, findProductCategory } from "@/data/product-categories";
 
-export function generateStaticParams({ params }) {
-  const category = findProductCategory(params.id);
-
-  return (
-    category?.subcategories.map((subcategory) => ({
+export function generateStaticParams() {
+  return PRODUCT_CATEGORIES.flatMap((category) =>
+    category.subcategories.map((subcategory) => ({
+      id: category.slug,
       subcategory: subcategory.slug,
-    })) || []
+    })),
   );
 }
 

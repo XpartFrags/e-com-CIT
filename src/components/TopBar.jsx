@@ -8,16 +8,16 @@ export default function TopBar() {
 
   return (
     <div className="bg-black text-white">
-      <div className="relative mx-auto flex h-12 max-w-[1170px] items-center justify-center px-4 text-sm">
-        <p className="text-center">
+      <div className="mx-auto flex min-h-12 max-w-[1170px] items-center gap-2 px-4 py-2 text-sm">
+        <p className="flex-1 text-center text-xs sm:text-sm">
           {t("Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!")}{" "}
-          <Link href="/shop" className="ml-2 font-semibold underline underline-offset-4">
+          <Link href="/products" className="ml-2 font-semibold underline underline-offset-4">
             {t("ShopNow")}
           </Link>
         </p>
 
         {/* Language selector */}
-        <div className="absolute right-4 hidden items-center md:flex">
+        <div className="relative flex shrink-0 items-center">
           <label htmlFor="language" className="sr-only">
             {t("Language")}
           </label>
@@ -25,7 +25,7 @@ export default function TopBar() {
             id="language"
             value={locale}
             onChange={(event) => setLocale(event.target.value)}
-            className="cursor-pointer appearance-none bg-transparent pr-6 text-sm text-white focus:outline-none"
+            className="cursor-pointer appearance-none bg-transparent pr-6 text-xs text-white focus:outline-none sm:text-sm"
           >
             <option value="en" className="text-black">English</option>
             <option value="bn" className="text-black">বাংলা</option>

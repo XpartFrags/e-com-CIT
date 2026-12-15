@@ -18,7 +18,7 @@ const ACCOUNT = [
   { label: "Login / Register", href: "/login" },
   { label: "Cart", href: "/cart" },
   { label: "Wishlist", href: "/wishlist" },
-  { label: "Shop", href: "/shop" },
+  { label: "Shop", href: "/products" },
 ];
 
 const QUICK_LINKS = [
@@ -81,9 +81,9 @@ export default function Footer() {
 
   return (
     <footer className="bg-black text-white">
-      <div className="mx-auto grid max-w-[1170px] grid-cols-2 gap-x-8 gap-y-10 px-4 pb-16 pt-20 md:grid-cols-5">
+      <div className="mx-auto grid max-w-[1170px] grid-cols-2 gap-x-8 gap-y-10 px-4 pb-16 pt-20 lg:grid-cols-5">
         {/* Exclusive / Subscribe */}
-        <div className="col-span-2 md:col-span-1">
+        <div className="col-span-2 lg:col-span-1">
           <h2 className="text-2xl font-bold">Exclusive</h2>
           <h3 className="mt-6 text-xl font-medium">{t("Subscribe")}</h3>
           <p className="mt-6 text-base">{t("Get 10% off your first order")}</p>
@@ -146,7 +146,7 @@ export default function Footer() {
         </div>
 
         {/* Download App */}
-        <div className="col-span-2 md:col-span-1">
+        <div className="col-span-2 lg:col-span-1">
           <h3 className="text-xl font-medium">{t("Download App")}</h3>
           <p className="mt-6 text-xs font-medium text-white/70">
             {t("Save $3 with App New User Only")}

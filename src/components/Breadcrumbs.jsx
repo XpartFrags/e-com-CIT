@@ -21,25 +21,25 @@ const LABELS = {
 function formatLabel(segment, index, segments, t) {
   if (segments[0] === "products" && index === 1) {
     return t(
-    findProductCategory(segment)?.label ||
-      findProduct(segment)?.name ||
-      "Product",
+      findProductCategory(segment)?.label ||
+        findProduct(segment)?.name ||
+        "Product",
     );
   }
 
   if (segments[0] === "products" && index === 2) {
     return t(
-    findProductCategory(segments[1])?.subcategories.find(
+      findProductCategory(segments[1])?.subcategories.find(
           (subcategory) => subcategory.slug === segment,
-      )?.label || "Category",
+        )?.label || "Category",
     );
   }
 
   return t(
     LABELS[segment] ||
-    decodeURIComponent(segment)
-      .replace(/-/g, " ")
-      .replace(/^\w/, (character) => character.toUpperCase()),
+      decodeURIComponent(segment)
+        .replace(/-/g, " ")
+        .replace(/^\w/, (character) => character.toUpperCase()),
   );
 }
 
@@ -52,11 +52,11 @@ export default function Breadcrumbs({ className = "" }) {
     return null;
   }
 
-  const crumbs = [{ label: "Home", href: "/" }];
+  const crumbs = [{ label: t("Home"), href: "/" }];
 
   segments.forEach((segment, index) => {
     if (segment === "checkout" && index === 0) {
-      crumbs.push({ label: "Cart", href: "/cart" });
+      crumbs.push({ label: t("Cart"), href: "/cart" });
     }
 
     crumbs.push({
@@ -67,7 +67,7 @@ export default function Breadcrumbs({ className = "" }) {
 
   return (
     <nav
-      aria-label="Breadcrumb"
+      aria-label={t("Breadcrumb")}
       className={`text-sm leading-[21px] text-black/50 ${className}`}
     >
       <ol className="flex flex-wrap items-center">

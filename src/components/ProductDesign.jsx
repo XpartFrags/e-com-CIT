@@ -52,9 +52,9 @@ export function Star({ fill }) {
   );
 }
 
-export function Stars({ rating }) {
+export function Stars({ rating, t = (text) => text }) {
   return (
-    <div className="flex gap-[3px]" role="img" aria-label={`${rating} out of 5 stars`}>
+    <div className="flex gap-[3px]" role="img" aria-label={t("{rating} out of 5 stars", { rating })}>
       {[0, 1, 2, 3, 4].map((i) => (
         <Star key={i} fill={Math.max(0, Math.min(1, rating - i))} />
       ))}
@@ -91,7 +91,7 @@ export default function ProductDesign({
 
   const ratingBlock = (
     <>
-      {hasRating && <Stars rating={rating} />}
+      {hasRating && <Stars rating={rating} t={t} />}
       {hasReviews && <span className="text-sm font-semibold text-black/50">({reviews})</span>}
     </>
   );
@@ -103,7 +103,7 @@ export default function ProductDesign({
           <span className="absolute left-3 top-3 rounded bg-[#DB4444] px-3 py-1 text-xs text-white">-{discount}%</span>
         ) : null}
 
-        <div className="absolute right-3 top-3 flex flex-col gap-2">
+        <div className="absolute right-3 top-3 z-20 flex flex-col gap-2">
           <button
             type="button"
             onClick={() => toggle(id)}
@@ -137,13 +137,12 @@ export default function ProductDesign({
           </button>
         </div>
 
+        <Image src={image} alt={translatedName} width={width} height={height} style={{ width, height }} className="relative z-0 max-w-none object-contain" />
         <Link
           href={`/products/${id}`}
           aria-label={t("View {name} details", { name: translatedName })}
-          className="flex items-center justify-center"
-        >
-          <Image src={image} alt={translatedName} width={width} height={height} style={{ width, height }} className="max-w-none object-contain" />
-        </Link>
+          className="absolute inset-0 z-10"
+        />
 
         <button
           type="button"
@@ -152,7 +151,7 @@ export default function ProductDesign({
             add(item);
             onAddToCart?.(item);
           }}
-          className="absolute inset-x-0 bottom-0 h-10 translate-y-0 bg-black text-base font-medium text-white transition-transform duration-200 sm:translate-y-full sm:group-hover:translate-y-0 focus-visible:translate-y-0"
+          className="absolute inset-x-0 bottom-0 z-20 h-10 translate-y-0 bg-black text-base font-medium text-white transition-transform duration-200 sm:translate-y-full sm:group-hover:translate-y-0 focus-visible:translate-y-0"
         >
           {t(buttonLabel)}
         </button>

@@ -81,13 +81,16 @@ export default function ProductDetail({ product }) {
             </div>
           </div>
 
-          <section aria-label={`${product.name} details`} className="pt-2">
+          <section
+            aria-label={t("{name} details", { name: t(product.name) })}
+            className="pt-2"
+          >
             <h1 className="text-2xl font-semibold tracking-wide">{t(product.name)}</h1>
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              {product.rating !== undefined && <Stars rating={product.rating} />}
+              {product.rating !== undefined && <Stars rating={product.rating} t={t} />}
               {product.reviews !== undefined && (
                 <span className="text-sm text-black/50">
-                  ({product.reviews} Reviews)
+                  {t("Reviews ({count})", { count: product.reviews })}
                 </span>
               )}
               <span className="h-5 border-l border-black/30" aria-hidden="true" />

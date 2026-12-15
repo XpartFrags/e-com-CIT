@@ -21,14 +21,14 @@ export default function Navbar() {
 
   return (
     <nav className="border-b border-black/30 bg-white">
-      <div className="mx-auto flex h-[70px] max-w-[1170px] items-center justify-between px-4">
+      <div className="mx-auto flex min-h-[70px] max-w-[1170px] flex-wrap items-center justify-between gap-y-3 px-4 py-3">
         {/* Logo */}
         <Link href="/" className="text-2xl font-bold tracking-wide text-black">
           Exclusive
         </Link>
 
         {/* Links */}
-        <ul className="hidden items-center gap-12 md:flex">
+        <ul className="hidden items-center gap-12 lg:flex">
           {NAV_LINKS.map(({ label, href }) => {
             const active = pathname === href;
             return (
@@ -37,6 +37,25 @@ export default function Navbar() {
                   href={href}
                   aria-current={active ? "page" : undefined}
                   className={`text-base text-black underline-offset-4 hover:underline ${
+                    active ? "underline" : ""
+                  }`}
+                >
+                  {t(label)}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        <ul className="order-3 flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-black/10 pt-3 lg:hidden">
+          {NAV_LINKS.map(({ label, href }) => {
+            const active = pathname === href;
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  className={`text-sm text-black underline-offset-4 hover:underline ${
                     active ? "underline" : ""
                   }`}
                 >

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Poppins, Inter } from "next/font/google";
+import { useState } from "react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { useLanguage } from "@/components/LanguageProvider";
 
@@ -87,7 +88,7 @@ const icons = {
 /* ---------- Data ---------- */
 const stats = [
   { icon: "store", value: "10.5k", label: "Sallers active our site" },
-  { icon: "dollar", value: "33k", label: "Mopnthly Produduct Sale", active: true },
+  { icon: "dollar", value: "33k", label: "Mopnthly Produduct Sale" },
   { icon: "gift", value: "45.5k", label: "Customer active in our site" },
   { icon: "bag", value: "25k", label: "Anual gross sale in our site" },
 ];
@@ -107,8 +108,8 @@ const services = [
 /* ---------- Small pieces ---------- */
 function IconBadge({ name, active = false }) {
   return (
-    <span className={`flex h-20 w-20 items-center justify-center rounded-full ${active ? "bg-white/30" : "bg-black/30"}`}>
-      <span className={`flex h-[58px] w-[58px] items-center justify-center rounded-full ${active ? "bg-white text-black" : "bg-black text-white"}`}>
+    <span className={`flex h-20 w-20 items-center justify-center rounded-full ${active ? "bg-white/30" : "bg-black/30"} group-hover:bg-white/30`}>
+      <span className={`flex h-[58px] w-[58px] items-center justify-center rounded-full ${active ? "bg-white text-black" : "bg-black text-white"} group-hover:bg-white group-hover:text-black`}>
         {icons[name]}
       </span>
     </span>
@@ -118,6 +119,7 @@ function IconBadge({ name, active = false }) {
 /* ---------- Page ---------- */
 export default function About() {
   const { t } = useLanguage();
+  const [activeStat, setActiveStat] = useState(1);
   return (
     <main className={`${poppins.className} w-full overflow-x-hidden text-black`}>
       <div className="mx-auto max-w-[1170px] px-3 xl:px-0">
@@ -146,20 +148,26 @@ export default function About() {
 
         {/* Stats */}
         <section className="mt-[140px] grid grid-cols-1 gap-[30px] sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map((s) => (
-            <div
+          {stats.map((s, index) => {
+            const active = activeStat === index;
+            return (
+            <button
               key={s.value}
-              className={`flex h-[230px] flex-col items-center justify-center rounded-[4px] border text-center ${
-                s.active
+              type="button"
+              onClick={() => setActiveStat(index)}
+              aria-pressed={active}
+              className={`group flex h-[230px] flex-col items-center justify-center rounded-[4px] border text-center transition-all duration-200 hover:border-[#DB4444] hover:bg-[#DB4444] hover:text-white hover:shadow-[0px_2px_10px_rgba(0,0,0,0.25)] ${
+                active
                   ? "border-[#DB4444] bg-[#DB4444] text-white shadow-[0px_2px_10px_rgba(0,0,0,0.25)]"
                   : "border-black/30 bg-white"
               }`}
             >
-              <IconBadge name={s.icon} active={s.active} />
+              <IconBadge name={s.icon} active={active} />
               <p className={`${inter.className} mt-6 text-[32px] font-semibold leading-[30px] tracking-[0.06em]`}>{s.value}</p>
               <p className="mt-3 text-base leading-6">{t(s.label)}</p>
-            </div>
-          ))}
+            </button>
+            );
+          })}
         </section>
 
         {/* Team */}

@@ -54,9 +54,9 @@ export default function LoginForm() {
       <div className="mx-auto mb-8 max-w-[1170px] px-4">
         <Breadcrumbs />
       </div>
-      <div className="grid w-full grid-cols-1 items-center lg:grid-cols-[805px_1fr]">
+      <div className="grid w-full grid-cols-1 items-center xl:grid-cols-[805px_minmax(0,1fr)]">
         {/* Left image */}
-        <div className="relative h-[320px] w-full overflow-hidden bg-[#CBE4E8] sm:h-[460px] lg:h-[781px] lg:rounded-r">
+        <div className="relative h-[320px] w-full overflow-hidden bg-[#CBE4E8] sm:h-[460px] xl:h-[781px] xl:rounded-r">
           <Image
             src={LoginImage}
             alt={t("Shopping cart, phone and shopping bags")}
@@ -68,8 +68,8 @@ export default function LoginForm() {
         </div>
 
         {/* Right form */}
-        <div className="px-6 py-12 lg:py-0 lg:pl-[129px] lg:pr-8">
-          <div className="mx-auto w-full max-w-[370px] lg:mx-0">
+        <div className="px-6 py-12 xl:py-0 xl:pl-[129px] xl:pr-8">
+          <div className="mx-auto w-full max-w-[370px] xl:mx-0">
             <h1 className={`${inter.className} text-4xl font-medium tracking-wider text-black`}>
               {t("Log in to Exclusive")}
             </h1>

@@ -4,7 +4,10 @@ import { useState } from "react";
 import { Inter } from "next/font/google";
 import Link from "next/link";
 import ProductDesign from "@/components/ProductDesign";
-import { SHOP_PRODUCTS as PRODUCTS } from "@/data/product-catalog";
+import {
+  SHOP_PRODUCTS,
+  UNIQUE_PRODUCTS,
+} from "@/data/product-catalog";
 import { PRODUCT_CATEGORIES } from "@/data/product-categories";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -23,14 +26,17 @@ export default function ProductsPage({
   const [perPage, setPerPage] = useState(DEFAULT_PER_PAGE);
   const [page, setPage] = useState(1);
 
-  const filtered = initialCategory
-    ? PRODUCTS.filter(
+  const productSource = initialCategory ? UNIQUE_PRODUCTS : SHOP_PRODUCTS;
+  const filtered = initialCategory?.stockOut
+    ? []
+    : initialCategory
+    ? productSource.filter(
         (product) =>
           initialCategory.productCategories.includes(product.category) &&
           (!initialSubcategory ||
             product.subcategory === initialSubcategory.slug),
       )
-    : PRODUCTS;
+    : productSource;
   const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
   const current = Math.min(page, totalPages);
   const visible = filtered.slice((current - 1) * perPage, current * perPage);
@@ -47,7 +53,7 @@ export default function ProductsPage({
       </div>
       <div className="mx-auto grid max-w-[1170px] grid-cols-1 gap-x-[50px] gap-y-10 px-4 lg:grid-cols-[250px_minmax(0,1fr)]">
         {/* Sidebar */}
-        <aside aria-label="Shop by category">
+        <aside aria-label={t("Shop by Category")}>
           <h2 className={`${inter.className} text-xl font-bold leading-7 text-black`}>{t("Shop by Category")}</h2>
           <ul className="mt-4 flex flex-col gap-4">
             <li>
@@ -129,11 +135,22 @@ export default function ProductsPage({
               ))}
             </div>
           ) : (
-            <p className="mt-16 text-center text-base text-black/50">{t("No products found in this category.")}</p>
+            <div className="mt-16 flex flex-col items-center text-center">
+              <h2 className="text-2xl font-medium">{t("No products found")}</h2>
+              <p className="mt-4 max-w-[420px] text-base text-black/50">
+                {t("This category is currently out of stock. Try another category or clear your filters.")}
+              </p>
+              <Link
+                href="/products"
+                className="mt-8 flex h-12 items-center justify-center rounded bg-[#DB4444] px-8 font-medium text-white transition-colors hover:bg-[#c33a3a]"
+              >
+                {t("Clear Filters")}
+              </Link>
+            </div>
           )}
 
           {totalPages > 1 && (
-            <nav             aria-label={t("Pages")} className="mt-10 flex flex-wrap gap-[10px]">
+            <nav aria-label={t("Pages")} className="mt-10 flex flex-wrap gap-[10px]">
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => {
                 const active = n === current;
                 return (

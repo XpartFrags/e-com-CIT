@@ -2,18 +2,8 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import ProductDetail from "@/components/ProductDetail";
 import ProductsPage from "@/components/ProductsPage";
-import { ALL_PRODUCTS, findProduct } from "@/data/product-catalog";
-import {
-  findProductCategory,
-  PRODUCT_CATEGORIES,
-} from "@/data/product-categories";
-
-export function generateStaticParams() {
-  return [
-    ...ALL_PRODUCTS.map(({ id }) => ({ id: String(id) })),
-    ...PRODUCT_CATEGORIES.map(({ slug }) => ({ id: slug })),
-  ];
-}
+import { findProduct } from "@/data/product-catalog";
+import { findProductCategory } from "@/data/product-categories";
 
 async function ProductPageContent({ params }) {
   const { id } = await params;

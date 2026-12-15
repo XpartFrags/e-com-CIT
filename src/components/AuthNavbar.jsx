@@ -40,8 +40,8 @@ export default function AuthNavbar() {
           Exclusive
         </Link>
 
-        <nav aria-label="Main" className="order-3 w-full md:order-none md:w-auto">
-          <ul className="flex items-center justify-center gap-8 lg:gap-12">
+        <nav aria-label="Main" className="order-3 w-full lg:order-none lg:w-auto">
+          <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 lg:gap-x-12">
             {LINKS.map(({ label, href }) => {
               const active = pathname === href;
               return (
@@ -63,11 +63,11 @@ export default function AuthNavbar() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-5">
+        <div className="flex w-full min-w-0 items-center gap-5 sm:w-auto">
           <form
             onSubmit={handleSearch}
             role="search"
-            className="flex h-[38px] w-[243px] items-center rounded bg-[#F5F5F5] pl-5 pr-3"
+            className="flex h-[38px] min-w-0 flex-1 items-center rounded bg-[#F5F5F5] pl-5 pr-3 sm:w-[243px] sm:flex-none"
           >
             <input
               type="text"

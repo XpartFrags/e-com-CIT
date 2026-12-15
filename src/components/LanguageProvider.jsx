@@ -1,34 +1,9 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 const STORAGE_KEY = "exclusive-language";
 const SUPPORTED_LANGUAGES = ["en", "bn", "fr"];
-const localeListeners = new Set();
-
-function getLocaleSnapshot() {
-  const savedLocale = window.localStorage.getItem(STORAGE_KEY);
-  return SUPPORTED_LANGUAGES.includes(savedLocale) ? savedLocale : "en";
-}
-
-function subscribeToLocale(listener) {
-  localeListeners.add(listener);
-  const onStorage = (event) => {
-    if (event.key === STORAGE_KEY) {
-      listener();
-    }
-  };
-  window.addEventListener("storage", onStorage);
-
-  return () => {
-    localeListeners.delete(listener);
-    window.removeEventListener("storage", onStorage);
-  };
-}
-
-function notifyLocaleListeners() {
-  localeListeners.forEach((listener) => listener());
-}
 
 const MESSAGES = {
   bn: {
@@ -166,9 +141,6 @@ const MESSAGES = {
     "Your visited page not found. You may go back home page.": "আপনার খোলা পৃষ্ঠাটি পাওয়া যায়নি। আপনি হোম পেজে ফিরে যেতে পারেন।",
     "Back to home page": "হোম পেজে ফিরে যান",
     "Coats": "কোট",
-    "Bags": "ব্যাগ",
-    "All Products": "সব পণ্য",
-    "Flash Sales": "ফ্ল্যাশ সেল",
     "Best Selling Products": "সেরা বিক্রিত পণ্য",
     "Shop Now": "এখনই কিনুন",
     "Your cart is empty. Add products to continue.": "আপনার কার্ট খালি। চালিয়ে যেতে পণ্য যোগ করুন।",
@@ -182,22 +154,14 @@ const MESSAGES = {
     "Message": "বার্তা",
     "Your order is empty": "আপনার অর্ডার খালি",
     "Order placement is not connected yet. Your cart has not been changed.": "অর্ডার দেওয়ার ব্যবস্থা এখনো চালু নয়। আপনার কার্ট পরিবর্তন করা হয়নি।",
-    "Coupon codes are not available yet.": "কুপন কোড এখনো উপলভ্য নয়।",
-    "Enter a coupon code first.": "প্রথমে একটি কুপন কোড লিখুন।",
     "Summer Sale": "গ্রীষ্মকালীন বিক্রি",
-    "Flash Sales": "ফ্ল্যাশ সেল",
-    "Our Products": "আমাদের পণ্য",
-    "Featured": "বিশেষ পণ্য",
     "Enhance your music experience - Buy now": "আপনার সঙ্গীতের অভিজ্ঞতা বাড়ান - এখনই কিনুন",
-    "New Arrival": "নতুন আগমন",
     "Women’s Collections": "নারীদের সংগ্রহ",
     "Speakers": "স্পিকার",
     "Perfume": "পারফিউম",
     "PlayStation 5": "প্লেস্টেশন ৫",
     "Gaming": "গেমিং",
     "Fashion": "ফ্যাশন",
-    "Groceries & Pets": "মুদিখানা ও পোষা প্রাণী",
-    "Small BookSelf": "ছোট বুকশেলফ",
     "The north coat": "দ্য নর্থ কোট",
     "Gucci duffle bag": "গুচ্চি ডাফেল ব্যাগ",
     "HAVIT HV-G92 Gamepad": "HAVIT HV-G92 গেমপ্যাড",
@@ -216,14 +180,11 @@ const MESSAGES = {
     "Anual gross sale in our site": "আমাদের সাইটে বার্ষিক মোট বিক্রি",
     "Sallers active our site": "আমাদের সাইটে সক্রিয় বিক্রেতা",
     "Mopnthly Produduct Sale": "মাসিক পণ্য বিক্রি",
-    "Free delivery for all orders over $140": "$১৪০-এর বেশি অর্ডারে বিনামূল্যে ডেলিভারি",
     "We reurn money within 30 days": "৩০ দিনের মধ্যে টাকা ফেরত",
     "Launced in 2015, Exclusive is South Asia’s premier online shopping makterplace with an active presense in Bangladesh. Supported by wide range of tailored marketing, data and service solutions, Exclusive has 10,500 sallers and 300 brands and serves 3 millioons customers across the region.": "২০১৫ সালে চালু হওয়া Exclusive দক্ষিণ এশিয়ার অন্যতম অনলাইন মার্কেটপ্লেস, যার বাংলাদেশে সক্রিয় উপস্থিতি রয়েছে। নানা ধরনের বিপণন, তথ্য ও সেবা সমাধানের সহায়তায় Exclusive-এ ১০,৫০০ বিক্রেতা ও ৩০০টি ব্র্যান্ড রয়েছে এবং এটি অঞ্চলজুড়ে ৩০ লাখ গ্রাহককে সেবা দেয়।",
     "Exclusive has more than 1 Million products to offer, growing at a very fast. Exclusive offers a diverse assotment in categories ranging from consumer.": "Exclusive-এ ১০ লাখেরও বেশি পণ্য রয়েছে এবং এটি দ্রুত সম্প্রসারিত হচ্ছে। ভোক্তা পণ্যসহ নানা ক্যাটাগরিতে এখানে বৈচিত্র্যময় সংগ্রহ পাওয়া যায়।",
     "We are available 24/7, 7 days a week.": "আমরা সপ্তাহের ৭ দিন, ২৪ ঘণ্টা উপলভ্য।",
     "Fill out our form and we will contact you within 24 hours.": "ফর্মটি পূরণ করুন, আমরা ২৪ ঘণ্টার মধ্যে যোগাযোগ করব।",
-    "Message sent. We will contact you within 24 hours.": "বার্তা পাঠানো হয়েছে। আমরা ২৪ ঘণ্টার মধ্যে যোগাযোগ করব।",
-    "Could not connect. Try again.": "সংযোগ করা যায়নি। আবার চেষ্টা করুন।",
     "Something went wrong": "কিছু সমস্যা হয়েছে",
     "Invalid credentials": "লগইন তথ্য সঠিক নয়",
     "An account with this email or phone already exists": "এই ইমেইল বা ফোন নম্বরে একটি অ্যাকাউন্ট আগে থেকেই রয়েছে",
@@ -234,12 +195,85 @@ const MESSAGES = {
     "Loading product…": "পণ্য লোড হচ্ছে…",
     "Cart, {count} items": "কার্টে {count}টি পণ্য",
     "Wishlist, {count} items": "ইচ্ছেতালিকায় {count}টি পণ্য",
-    "Remove {name} from cart": "{name} কার্ট থেকে সরান",
     "Quantity of {name}": "{name}-এর পরিমাণ",
     "{rating} out of 5 stars": "৫-এর মধ্যে {rating} স্টার",
     "Reviews ({count})": "রিভিউ ({count})",
-    "In Stock": "স্টকে আছে",
-    "Order placement is not connected yet. Your cart has not been changed.": "অর্ডার দেওয়ার ব্যবস্থা এখনো চালু নয়। আপনার কার্ট পরিবর্তন করা হয়নি।",
+    "Two women holding shopping bags": "শপিং ব্যাগ হাতে দুই নারী",
+    "{name} on Twitter": "টুইটারে {name}",
+    "{name} on Instagram": "ইনস্টাগ্রামে {name}",
+    "{name} on LinkedIn": "লিংকডইনে {name}",
+    Search: "খুঁজুন",
+    "Phone: +8801611112222": "ফোন: +৮৮০১৬১১১১২২২২",
+    "Emails: customer@exclusive.com": "ইমেইল: customer@exclusive.com",
+    "Emails: support@exclusive.com": "ইমেইল: support@exclusive.com",
+    "Add {name} to wishlist": "{name} ইচ্ছেতালিকায় যোগ করুন",
+    "Remove {name} from wishlist": "{name} ইচ্ছেতালিকা থেকে সরান",
+    "Quick view {name}": "{name} দ্রুত দেখুন",
+    "View {name} details": "{name}-এর বিবরণ দেখুন",
+    "Browse By Category": "ক্যাটাগরি অনুযায়ী দেখুন",
+    "Next categories": "পরবর্তী ক্যাটাগরি",
+    "Previous categories": "আগের ক্যাটাগরি",
+    "Next products": "পরবর্তী পণ্য",
+    "Previous products": "আগের পণ্য",
+    "Time left for flash sales": "ফ্ল্যাশ সেল শেষ হতে বাকি",
+    Subscribe: "সাবস্ক্রাইব করুন",
+    "Save $3 with App New User Only": "অ্যাপে নতুন ব্যবহারকারীরা $৩ সাশ্রয় করুন",
+    "Get it on": "ডাউনলোড করুন",
+    "Download on the": "ডাউনলোড করুন",
+    "QR code to download the app": "অ্যাপ ডাউনলোডের QR কোড",
+    "404 Error": "৪০৪ ত্রুটি",
+    "404 Not Found": "৪০৪ পৃষ্ঠা পাওয়া যায়নি",
+    Breadcrumb: "ব্রেডক্রাম্ব",
+    "Show {category} subcategories": "{category}-এর উপক্যাটাগরি দেখুন",
+    "Forget Password?": "পাসওয়ার্ড ভুলে গেছেন?",
+    "Logging in...": "লগ ইন হচ্ছে...",
+    "Shopping cart, phone and shopping bags": "শপিং কার্ট, ফোন ও শপিং ব্যাগ",
+    "Buy Now!": "এখনই কিনুন!",
+    "Enhance Your": "আপনার অভিজ্ঞতা বাড়ান",
+    "Music Experience": "সঙ্গীতের অভিজ্ঞতা",
+    Address: "ঠিকানা",
+    "Last Name": "নামের শেষ অংশ",
+    "Save Changes": "পরিবর্তন সংরক্ষণ করুন",
+    "Saving...": "সংরক্ষণ হচ্ছে...",
+    "Welcome!": "স্বাগতম!",
+    "Create Account": "অ্যাকাউন্ট তৈরি করুন",
+    "Create an account": "একটি অ্যাকাউন্ট তৈরি করুন",
+    "Creating...": "তৈরি হচ্ছে...",
+    "Sign up with Google": "Google দিয়ে নিবন্ধন করুন",
+    "View {name} image {number}": "{name}-এর ছবি {number} দেখুন",
+    Pages: "পৃষ্ঠা",
+    Show: "দেখান",
+    "Account menu": "অ্যাকাউন্ট মেনু",
+    Language: "ভাষা",
+    "Flash Sales": "ফ্ল্যাশ সেল",
+    "Address Book": "ঠিকানা বই",
+    "My Returns": "আমার ফেরত",
+    "My WishList": "আমার ইচ্ছেতালিকা",
+    Shop: "দোকান",
+    FAQ: "প্রায়শই জিজ্ঞাসিত প্রশ্ন",
+    "Shopping cart": "শপিং কার্ট",
+    Price: "দাম",
+    Subtotal: "সাবটোটাল",
+    "Add products to your cart and they will appear here.": "আপনার কার্টে পণ্য যোগ করুন, সেগুলো এখানে দেখা যাবে।",
+    "Add products before proceeding to checkout.": "চেকআউটে যাওয়ার আগে পণ্য যোগ করুন।",
+    Checkout: "চেকআউট",
+    "Card payments": "কার্ডে পেমেন্ট",
+    "{name} details": "{name}-এর বিবরণ",
+    Days: "দিন",
+    Hours: "ঘণ্টা",
+    Minutes: "মিনিট",
+    Seconds: "সেকেন্ড",
+    Phones: "ফোন",
+    Computers: "কম্পিউটার",
+    SmartWatch: "স্মার্টওয়াচ",
+    HeadPhones: "হেডফোন",
+    "Black and White version of the PS5 coming out on sale.": "PS5-এর কালো ও সাদা সংস্করণ শিগগিরই বিক্রিতে আসছে।",
+    "Featured woman collections that give you another vibe.": "আলাদা স্টাইলের জন্য বিশেষ নারীদের সংগ্রহ।",
+    "Amazon wireless speakers": "Amazon ওয়্যারলেস স্পিকার",
+    "GUCCI INTENSE OUD EDP": "GUCCI INTENSE OUD EDP",
+    "FREE AND FAST DELIVERY": "বিনামূল্যে ও দ্রুত ডেলিভারি",
+    "24/7 CUSTOMER SERVICE": "২৪/৭ গ্রাহকসেবা",
+    "MONEY BACK GUARANTEE": "টাকা ফেরতের নিশ্চয়তা",
   },
   fr: {
     About: "À propos",
@@ -429,10 +463,84 @@ const MESSAGES = {
     "Loading product…": "Chargement du produit…",
     "Cart, {count} items": "Panier, {count} articles",
     "Wishlist, {count} items": "Liste de souhaits, {count} articles",
-    "Remove {name} from cart": "Retirer {name} du panier",
     "Quantity of {name}": "Quantité de {name}",
     "{rating} out of 5 stars": "{rating} étoiles sur 5",
     "Reviews ({count})": "Avis ({count})",
+    "Two women holding shopping bags": "Deux femmes tenant des sacs de shopping",
+    "{name} on Twitter": "{name} sur Twitter",
+    "{name} on Instagram": "{name} sur Instagram",
+    "{name} on LinkedIn": "{name} sur LinkedIn",
+    Search: "Rechercher",
+    "Phone: +8801611112222": "Téléphone : +8801611112222",
+    "Emails: customer@exclusive.com": "E-mail : customer@exclusive.com",
+    "Emails: support@exclusive.com": "E-mail : support@exclusive.com",
+    "Add {name} to wishlist": "Ajouter {name} à la liste de souhaits",
+    "Remove {name} from wishlist": "Retirer {name} de la liste de souhaits",
+    "Quick view {name}": "Aperçu rapide de {name}",
+    "View {name} details": "Voir les détails de {name}",
+    "Browse By Category": "Parcourir par catégorie",
+    "Next categories": "Catégories suivantes",
+    "Previous categories": "Catégories précédentes",
+    "Next products": "Produits suivants",
+    "Previous products": "Produits précédents",
+    "Time left for flash sales": "Temps restant pour les ventes flash",
+    Subscribe: "S’abonner",
+    "Save $3 with App New User Only": "Économisez 3 $ avec l’application (nouveaux utilisateurs)",
+    "Get it on": "Télécharger sur",
+    "Download on the": "Télécharger sur",
+    "QR code to download the app": "Code QR pour télécharger l’application",
+    "404 Error": "Erreur 404",
+    "404 Not Found": "404 Page introuvable",
+    Breadcrumb: "Fil d’Ariane",
+    "Show {category} subcategories": "Afficher les sous-catégories de {category}",
+    "Forget Password?": "Mot de passe oublié ?",
+    "Logging in...": "Connexion en cours...",
+    "Shopping cart, phone and shopping bags": "Panier, téléphone et sacs de shopping",
+    "Buy Now!": "Acheter maintenant !",
+    "Enhance Your": "Améliorez votre",
+    "Music Experience": "expérience musicale",
+    Address: "Adresse",
+    "Last Name": "Nom",
+    "Save Changes": "Enregistrer les modifications",
+    "Saving...": "Enregistrement...",
+    "Welcome!": "Bienvenue !",
+    "Create Account": "Créer un compte",
+    "Create an account": "Créer un compte",
+    "Creating...": "Création...",
+    "Sign up with Google": "S’inscrire avec Google",
+    "View {name} image {number}": "Voir l’image {number} de {name}",
+    Pages: "Pages",
+    Show: "Afficher",
+    "Account menu": "Menu du compte",
+    Language: "Langue",
+    "Address Book": "Carnet d’adresses",
+    "My Returns": "Mes retours",
+    "My WishList": "Ma liste de souhaits",
+    Shop: "Boutique",
+    FAQ: "FAQ",
+    "Shopping cart": "Panier",
+    Price: "Prix",
+    Subtotal: "Sous-total",
+    "Add products to your cart and they will appear here.": "Ajoutez des produits au panier pour les voir ici.",
+    "Add products before proceeding to checkout.": "Ajoutez des produits avant de passer à la caisse.",
+    Checkout: "Paiement",
+    "Card payments": "Paiements par carte",
+    "{name} details": "Détails de {name}",
+    Days: "Jours",
+    Hours: "Heures",
+    Minutes: "Minutes",
+    Seconds: "Secondes",
+    Phones: "Téléphones",
+    Computers: "Ordinateurs",
+    SmartWatch: "Montre connectée",
+    HeadPhones: "Casques audio",
+    "Black and White version of the PS5 coming out on sale.": "La version noire et blanche de la PS5 sera bientôt en promotion.",
+    "Featured woman collections that give you another vibe.": "Des collections femme sélectionnées pour un style différent.",
+    "Amazon wireless speakers": "Enceintes sans fil Amazon",
+    "GUCCI INTENSE OUD EDP": "GUCCI INTENSE OUD EDP",
+    "FREE AND FAST DELIVERY": "LIVRAISON GRATUITE ET RAPIDE",
+    "24/7 CUSTOMER SERVICE": "SERVICE CLIENT 24 H/24 ET 7 J/7",
+    "MONEY BACK GUARANTEE": "GARANTIE REMBOURSEMENT",
   },
 };
 
@@ -442,22 +550,31 @@ function interpolate(message, values) {
   return message.replace(/\{(\w+)\}/g, (_, key) => values?.[key] ?? `{${key}}`);
 }
 
-export function LanguageProvider({ children }) {
-  const locale = useSyncExternalStore(
-    subscribeToLocale,
-    getLocaleSnapshot,
-    () => "en",
+export function LanguageProvider({ children, initialLocale = "en" }) {
+  const [locale, setLocaleState] = useState(
+    SUPPORTED_LANGUAGES.includes(initialLocale) ? initialLocale : "en",
   );
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    window.localStorage.setItem(STORAGE_KEY, locale);
   }, [locale]);
+
+  useEffect(() => {
+    const onStorage = (event) => {
+      if (event.key === STORAGE_KEY && SUPPORTED_LANGUAGES.includes(event.newValue)) {
+        setLocaleState(event.newValue);
+      }
+    };
+    window.addEventListener("storage", onStorage);
+
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
 
   const setLocale = useCallback((nextLocale) => {
     if (SUPPORTED_LANGUAGES.includes(nextLocale)) {
       window.localStorage.setItem(STORAGE_KEY, nextLocale);
-      notifyLocaleListeners();
+      document.cookie = `${STORAGE_KEY}=${nextLocale}; Max-Age=31536000; Path=/; SameSite=Lax`;
+      setLocaleState(nextLocale);
     }
   }, []);
 

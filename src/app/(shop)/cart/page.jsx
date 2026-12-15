@@ -29,7 +29,7 @@ export default function CartPage() {
     <main className="w-full flex-1 bg-white text-black">
       <section className="mx-auto max-w-[1170px] px-4 pb-20 pt-20">
         <Breadcrumbs className="mb-12" />
-        <h1 className="sr-only">Shopping cart</h1>
+        <h1 className="sr-only">{t("Shopping cart")}</h1>
         {items.length > 0 ? (
           <div className="space-y-10">
             <div className="space-y-8">
@@ -128,7 +128,7 @@ export default function CartPage() {
               </form>
 
               <section
-                aria-label="Cart total"
+                aria-label={t("Cart Total")}
                 className="w-full rounded border border-black px-6 py-8 sm:max-w-[470px]"
               >
                 <h2 className="text-xl font-medium">{t("Cart Total")}</h2>

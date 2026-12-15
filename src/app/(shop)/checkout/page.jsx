@@ -131,7 +131,7 @@ export default function CheckoutPage() {
                 </label>
               </form>
 
-              <section aria-label="Your order" className="w-full max-w-[500px]">
+              <section aria-label={t("Your order")} className="w-full max-w-[500px]">
                 <ul className="space-y-6">
                   {items.map((item) => (
                     <li
