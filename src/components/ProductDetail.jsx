@@ -38,7 +38,7 @@ export default function ProductDetail({ product }) {
 
   return (
     <main className="w-full flex-1 bg-white text-black">
-      <section className="mx-auto max-w-[1170px] px-4 pb-20 pt-16">
+      <section className="mx-auto max-w-[1202px] px-4 pb-20 pt-16">
         <Breadcrumbs />
 
         <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1fr)_minmax(320px,0.85fr)] lg:gap-10 xl:grid-cols-[700px_400px] xl:gap-[70px]">

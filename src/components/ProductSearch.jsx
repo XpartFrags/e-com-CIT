@@ -61,6 +61,7 @@ export default function ProductSearch({ className = "", formClassName = "" }) {
       >
         <input
           type="search"
+          role="combobox"
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
