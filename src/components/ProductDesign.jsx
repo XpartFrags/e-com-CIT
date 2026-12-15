@@ -131,7 +131,7 @@ export default function ProductDesign({
               onQuickView?.({ id, name });
               window.location.assign("/whitelist");
             }}
-            aria-label={t("Quick view {name}", { name: translatedName })}
+            aria-label={t("Add {name} to wishlist", { name: translatedName })}
             className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white hover:bg-gray-100"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

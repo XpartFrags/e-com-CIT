@@ -5,7 +5,7 @@ import Link from "next/link";
 import ProductDesign from "@/components/ProductDesign";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { useLanguage } from "@/components/LanguageProvider";
-import { UNIQUE_PRODUCTS } from "@/data/product-catalog";
+import { ALL_PRODUCTS } from "@/data/product-catalog";
 
 export default function WishlistPage() {
   const { t } = useLanguage();
@@ -22,7 +22,7 @@ export default function WishlistPage() {
       window.removeEventListener("exclusive-wishlist-change", loadWishlist);
   }, []);
 
-  const products = UNIQUE_PRODUCTS.filter((product) => ids.includes(product.id));
+  const products = ALL_PRODUCTS.filter((product) => ids.includes(product.id));
 
   return (
     <main className="w-full flex-1 bg-white text-black">
