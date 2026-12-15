@@ -16,7 +16,7 @@ export default function Hero() {
       {/* Category sidebar */}
       <aside className="hidden w-[217px] shrink-0 border-r border-black/30 pt-10 md:block">
         <ul className="space-y-4">
-          {PRODUCT_CATEGORIES.map(({ slug, label, subcategories, stockOut }) => {
+          {PRODUCT_CATEGORIES.map(({ slug, label, subcategories }) => {
             const isOpen = openCategory === slug;
 
             return (
@@ -29,13 +29,10 @@ export default function Hero() {
                 <div className="flex items-center justify-between gap-2 text-base text-black">
                   <Link
                     href={`/products/${slug}`}
-                    className={`hover:underline ${stockOut ? "text-black/40" : ""}`}
+                    className="hover:underline"
                   >
                     {t(label)}
                   </Link>
-                  {stockOut && (
-                    <span className="text-xs text-[#DB4444]">{t("Out of stock")}</span>
-                  )}
                   {subcategories.length > 0 && (
                     <button
                       type="button"
