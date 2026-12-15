@@ -21,22 +21,31 @@ const DEFAULT_PER_PAGE = 9;
 export default function ProductsPage({
   initialCategory = null,
   initialSubcategory = null,
+  initialSearch = "",
 }) {
   const { t } = useLanguage();
   const [perPage, setPerPage] = useState(DEFAULT_PER_PAGE);
   const [page, setPage] = useState(1);
 
-  const productSource = initialCategory ? UNIQUE_PRODUCTS : SHOP_PRODUCTS;
+  const productSource = initialSearch
+    ? UNIQUE_PRODUCTS
+    : initialCategory
+    ? UNIQUE_PRODUCTS
+    : SHOP_PRODUCTS;
   const filtered = initialCategory?.stockOut
     ? []
+    : initialSearch
+    ? productSource.filter((product) =>
+        t(product.name).toLowerCase().includes(initialSearch.toLowerCase()),
+      )
     : initialCategory
-    ? productSource.filter(
+      ? productSource.filter(
         (product) =>
           initialCategory.productCategories.includes(product.category) &&
           (!initialSubcategory ||
             product.subcategory === initialSubcategory.slug),
       )
-    : productSource;
+      : productSource;
   const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
   const current = Math.min(page, totalPages);
   const visible = filtered.slice((current - 1) * perPage, current * perPage);
@@ -108,7 +117,9 @@ export default function ProductsPage({
         {/* Products */}
         <div>
           <h1 className="mb-6 text-2xl font-semibold">
-            {t(initialSubcategory?.label || initialCategory?.label || "All Products")}
+            {initialSearch
+              ? t('Search results for "{query}"', { query: initialSearch })
+              : t(initialSubcategory?.label || initialCategory?.label || "All Products")}
           </h1>
           <div className="flex items-center justify-end gap-3">
             <label htmlFor="show" className="text-base">

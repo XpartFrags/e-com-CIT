@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useWishlist } from "@/lib/wishlist-temp";
 import { useCart } from "@/lib/cart-temp";
 import { useLanguage } from "@/components/LanguageProvider";
+import ProductSearch from "@/components/ProductSearch";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -68,24 +69,10 @@ export default function Navbar() {
 
         {/* Search + icons */}
         <div className="flex items-center gap-6">
-          <form
-            role="search"
-            onSubmit={(e) => e.preventDefault()}
-            className="hidden h-[38px] w-[243px] items-center rounded bg-[#F5F5F5] pl-5 pr-3 sm:flex"
-          >
-            <input
-              type="search"
-              placeholder={t("What are you looking for?")}
-              aria-label={t("Search products")}
-              className="w-full bg-transparent text-xs text-black placeholder:text-black/50 focus:outline-none"
-            />
-            <button type="submit" aria-label={t("Search")} className="text-black">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.5-3.5" />
-              </svg>
-            </button>
-          </form>
+          <ProductSearch
+            className="hidden sm:block"
+            formClassName="flex h-[38px] w-[243px] items-center rounded bg-[#F5F5F5] pl-5 pr-3"
+          />
 
           <Link href="/wishlist" aria-label={t("Wishlist, {count} items", { count })} className="relative text-black">
             <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { Inter } from "next/font/google";
 import { useCart } from "@/lib/cart-temp";
 import { useLanguage } from "@/components/LanguageProvider";
+import ProductSearch from "@/components/ProductSearch";
 
 const inter = Inter({ subsets: ["latin"], weight: ["700"] });
 
@@ -19,16 +19,8 @@ const LINKS = [
 
 export default function AuthNavbar() {
   const pathname = usePathname();
-  const router = useRouter();
-  const [query, setQuery] = useState("");
   const { count: cartCount } = useCart();
   const { t } = useLanguage();
-
-  const handleSearch = (e) => {
-    e.preventDefault();
-    const q = query.trim();
-    if (q) router.push(`/products?search=${encodeURIComponent(q)}`);
-  };
 
   return (
     <header className="border-b border-black/30 bg-white text-black">
@@ -64,26 +56,10 @@ export default function AuthNavbar() {
         </nav>
 
         <div className="flex w-full min-w-0 items-center gap-5 sm:w-auto">
-          <form
-            onSubmit={handleSearch}
-            role="search"
-            className="flex h-[38px] min-w-0 flex-1 items-center rounded bg-[#F5F5F5] pl-5 pr-3 sm:w-[243px] sm:flex-none"
-          >
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t("What are you looking for?")}
-              aria-label={t("Search products")}
-              className="h-full min-w-0 flex-1 bg-transparent text-xs text-black outline-none placeholder:text-black/50"
-            />
-            <button type="submit" aria-label={t("Search")} className="flex h-6 w-6 items-center justify-center">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-4-4" />
-              </svg>
-            </button>
-          </form>
+          <ProductSearch
+            className="min-w-0 flex-1 sm:w-[243px] sm:flex-none"
+            formClassName="flex h-[38px] w-full items-center rounded bg-[#F5F5F5] pl-5 pr-3"
+          />
           <Link
             href="/cart"
             aria-label={t("Cart, {count} items", { count: cartCount })}

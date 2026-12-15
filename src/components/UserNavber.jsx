@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Inter } from "next/font/google";
 import { useCart } from "@/lib/cart-temp";
 import { useLanguage } from "@/components/LanguageProvider";
+import ProductSearch from "@/components/ProductSearch";
 
 const inter = Inter({ subsets: ["latin"], weight: ["700"] });
 
@@ -154,14 +155,7 @@ export default function UserNavber() {
   const { t } = useLanguage();
   const pathname = usePathname();
   const router = useRouter();
-  const [query, setQuery] = useState("");
   const { count: cartCount } = useCart(); // goes up by 1 every time Add To Cart is clicked
-
-  const handleSearch = (e) => {
-    e.preventDefault();
-    const q = query.trim();
-    if (q) router.push(`/products?search=${encodeURIComponent(q)}`);
-  };
 
   return (
     <header className="border-b border-black/30 bg-white text-black">
@@ -192,26 +186,10 @@ export default function UserNavber() {
         </nav>
 
         <div className="flex w-full min-w-0 items-center gap-4 sm:w-auto sm:gap-6">
-          <form
-            onSubmit={handleSearch}
-            role="search"
-            className="flex h-[38px] min-w-0 flex-1 items-center rounded bg-[#F5F5F5] pl-5 pr-3 sm:w-[200px] sm:flex-none lg:w-[243px]"
-          >
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t("What are you looking for?")}
-              aria-label={t("Search products")}
-              className="h-full min-w-0 flex-1 bg-transparent text-xs text-black outline-none placeholder:text-black/50"
-            />
-            <button type="submit" aria-label={t("Search")} className="flex h-6 w-6 items-center justify-center">
-              <Icon>
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-4-4" />
-              </Icon>
-            </button>
-          </form>
+          <ProductSearch
+            className="min-w-0 flex-1 sm:w-[200px] sm:flex-none lg:w-[243px]"
+            formClassName="flex h-[38px] w-full items-center rounded bg-[#F5F5F5] pl-5 pr-3"
+          />
 
           <div className="flex items-center gap-4">
             <Link href="/wishlist" aria-label={t("Wishlist")} className="flex h-8 w-8 items-center justify-center">

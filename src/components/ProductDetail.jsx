@@ -41,8 +41,8 @@ export default function ProductDetail({ product }) {
       <section className="mx-auto max-w-[1170px] px-4 pb-20 pt-16">
         <Breadcrumbs />
 
-        <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] lg:gap-16">
-          <div className="grid grid-cols-[80px_minmax(0,1fr)] gap-4 sm:grid-cols-[100px_minmax(0,1fr)] sm:gap-[30px]">
+        <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1fr)_minmax(320px,0.85fr)] lg:gap-10 xl:grid-cols-[700px_400px] xl:gap-[70px]">
+          <div className="grid grid-cols-[80px_minmax(0,1fr)] gap-4 sm:grid-cols-[100px_minmax(0,1fr)] sm:gap-[30px] xl:grid-cols-[100px_570px]">
             <div className="flex flex-col gap-4">
               {images.map((image, index) => (
                 <button
@@ -54,7 +54,7 @@ export default function ProductDetail({ product }) {
                     number: index + 1,
                   })}
                   aria-pressed={selectedImage === image}
-                  className={`flex h-20 items-center justify-center rounded bg-[#F5F5F5] p-2 sm:h-[100px] ${
+                  className={`flex h-20 items-center justify-center rounded bg-[#F5F5F5] p-2 sm:h-[100px] xl:h-[138px] ${
                     selectedImage === image ? "ring-2 ring-[#DB4444]" : ""
                   }`}
                 >
@@ -69,7 +69,7 @@ export default function ProductDetail({ product }) {
               ))}
             </div>
 
-            <div className="flex min-h-[340px] items-center justify-center rounded bg-[#F5F5F5] p-6 sm:min-h-[450px] sm:p-10">
+            <div className="flex min-h-[340px] items-center justify-center rounded bg-[#F5F5F5] p-6 sm:min-h-[450px] sm:p-10 xl:min-h-[600px]">
               <Image
                 src={selectedImage}
                 alt={t(product.name)}
@@ -134,14 +134,14 @@ export default function ProductDetail({ product }) {
               <button
                 type="button"
                 onClick={buyNow}
-                className="h-12 flex-1 rounded bg-[#DB4444] px-8 font-medium text-white transition-colors hover:bg-[#c33a3a]"
+                className="h-12 flex-1 rounded bg-[#DB4444] px-8 font-medium text-white transition-colors hover:bg-[#c33a3a] sm:flex-none sm:w-[165px]"
               >
                 {t("Buy Now")}
               </button>
               <button
                 type="button"
                 onClick={addSelectedToCart}
-                className="h-12 flex-1 rounded border border-black/40 px-8 font-medium transition-colors hover:border-[#DB4444] hover:text-[#DB4444]"
+                className="h-12 flex-1 rounded border border-black/40 px-8 font-medium transition-colors hover:border-[#DB4444] hover:text-[#DB4444] sm:flex-none sm:w-[165px]"
               >
                 {t("Add To Cart")}
               </button>
