@@ -7,7 +7,7 @@ import LanguageShell from "@/components/LanguageShell";
 import GlobalNotFoundContent from "@/components/GlobalNotFoundContent";
 
 export const metadata = {
-  title: "Exclusive",
+  title: "e-com",
   description: "Exclusive online store",
 };
 

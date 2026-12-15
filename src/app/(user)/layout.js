@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Exclusive",
+  title: "e-com",
   description: "Exclusive online store",
 };
 
